@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { featuredHomeEquipment } from "@/data/equipment";
 import { whatsappMessages } from "@/config/whatsapp";
@@ -10,18 +9,21 @@ import { SiteImage } from "@/components/images/SiteImage";
 import { WhatsAppButton } from "@/components/buttons/WhatsAppButton";
 import { FadeUp } from "@/components/animations/RevealText";
 import { ClipImageReveal } from "@/components/animations/ClipImageReveal";
-import { LUXURY_EASE } from "@/lib/animations";
 import { cn } from "@/lib/utils";
+
+// Only show homepage items with a visually matching existing image.
+const homepageEquipment = featuredHomeEquipment.filter((item) =>
+  ["jade-stone-massage-bed", "massage-chair"].includes(item.slug)
+);
 
 export function EquipmentPreviewSection() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const shouldReduceMotion = useReducedMotion();
   const activeItem =
-    featuredHomeEquipment[activeIndex] ?? featuredHomeEquipment[0];
+    homepageEquipment[activeIndex] ?? homepageEquipment[0];
 
   return (
-    <section className="relative overflow-hidden bg-ivory/[0.76] pb-20 pt-8 sm:pb-24 sm:pt-10 lg:pb-28 lg:pt-12">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+    <section className="relative overflow-hidden bg-ivory py-20 sm:py-24 lg:py-28">
+      <div className="v2-shell-width">
         <FadeUp className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-xl">
             <p className="eyebrow-label text-botanical">
@@ -38,35 +40,36 @@ export function EquipmentPreviewSection() {
 
           <Link
             href="/equipment"
-            className="group inline-flex shrink-0 items-center gap-2.5 self-start rounded-full border border-forest/30 bg-ivory px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-forest transition-all duration-300 hover:border-forest hover:bg-forest hover:text-ivory lg:self-auto"
+            className="group inline-flex shrink-0 items-center gap-2.5 self-start rounded-full border border-forest/30 bg-ivory px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-forest transition-all duration-[var(--motion-fast)] hover:border-forest hover:bg-forest hover:text-ivory lg:self-auto"
           >
             <span>All Facilities</span>
-            <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+            <ArrowRight className="h-4 w-4 transition-transform duration-[var(--motion-fast)] group-hover:translate-x-1" />
           </Link>
         </FadeUp>
 
         <div className="mt-10 grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
           {/* Interactive Selector List */}
-          <div className="space-y-3 lg:col-span-5">
-            {featuredHomeEquipment.map((item, idx) => {
+          <div className="divide-y divide-forest/15 border-y border-forest/15 lg:col-span-5">
+            {homepageEquipment.map((item, idx) => {
               const selected = idx === activeIndex;
               return (
                 <FadeUp key={item.slug} delay={idx * 0.05}>
                   <button
                     type="button"
                     onClick={() => setActiveIndex(idx)}
+                    aria-pressed={selected}
                     className={cn(
-                      "w-full rounded-2xl border px-5 py-4 text-left transition-all duration-300",
+                      "w-full px-3 py-5 text-left transition-colors duration-[var(--motion-fast)] sm:px-4",
                       selected
-                        ? "border-forest bg-forest text-ivory shadow-[0_18px_40px_-14px_rgba(23,55,4,0.45)]"
-                        : "border-gold/25 bg-clean-white/85 text-charcoal hover:border-gold/60 hover:bg-clean-white"
+                        ? "text-forest"
+                        : "text-charcoal/70 hover:text-forest"
                     )}
                   >
                     <div className="flex items-center justify-between gap-3">
                       <span
                         className={cn(
                           "text-[10px] font-semibold uppercase tracking-[0.18em]",
-                          selected ? "text-gold-light" : "text-botanical"
+                          selected ? "text-botanical" : "text-warm-grey"
                         )}
                       >
                         {item.category}
@@ -74,7 +77,7 @@ export function EquipmentPreviewSection() {
                       <span
                         className={cn(
                           "font-editorial text-xs",
-                          selected ? "text-gold-light" : "text-warm-grey"
+                          selected ? "text-forest" : "text-warm-grey"
                         )}
                       >
                         0{idx + 1}
@@ -83,7 +86,7 @@ export function EquipmentPreviewSection() {
                     <p
                       className={cn(
                         "mt-1 font-editorial text-xl font-medium sm:text-2xl",
-                        selected ? "text-ivory" : "text-forest"
+                        "text-forest"
                       )}
                     >
                       {item.name}
@@ -96,31 +99,20 @@ export function EquipmentPreviewSection() {
 
           {/* Active Showcase Card */}
           <div className="lg:col-span-7">
-            <ClipImageReveal>
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={activeItem.slug}
-                  initial={
-                    shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 12 }
-                  }
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={
-                    shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -10 }
-                  }
-                  transition={{ duration: 0.42, ease: LUXURY_EASE }}
-                  className="overflow-hidden rounded-3xl border border-gold/30 bg-clean-white shadow-[0_24px_60px_-20px_rgba(23,55,4,0.18)]"
-                >
+            <div key={activeItem.slug}>
+              <ClipImageReveal className="overflow-hidden rounded-t-[9rem] rounded-b-xl">
                   <SiteImage
                     src={activeItem.image}
                     alt={activeItem.imageAlt}
                     aspect="landscape"
                     sizes="(max-width: 1024px) 100vw, 55vw"
                   />
+              </ClipImageReveal>
 
-                  <div className="p-6 sm:p-8">
-                    <span className="inline-block rounded-full border border-gold/35 bg-ivory px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-botanical">
-                      Availability Pending Confirmation
-                    </span>
+              <div className="pt-6 sm:pt-8">
+                    <p className="eyebrow-label text-botanical">
+                      Availability pending confirmation
+                    </p>
 
                     <h3 className="mt-3 font-editorial text-2xl font-medium text-forest sm:text-3xl">
                       {activeItem.name}
@@ -129,11 +121,11 @@ export function EquipmentPreviewSection() {
                       {activeItem.summary}
                     </p>
 
-                    <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-cream pt-5">
+                    <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-forest/15 pt-5">
                       <WhatsAppButton
                         message={whatsappMessages.equipment(activeItem.name)}
                         label="Check Availability"
-                        variant="primary"
+                        variant="forest"
                         size="sm"
                       />
                       <Link
@@ -143,10 +135,11 @@ export function EquipmentPreviewSection() {
                         Full Equipment Details →
                       </Link>
                     </div>
-                  </div>
-                </motion.div>
-              </AnimatePresence>
-            </ClipImageReveal>
+                <p className="mt-5 text-xs leading-relaxed text-warm-grey">
+                  Equipment imagery is illustrative. Confirm current availability directly with the clinic.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </div>

@@ -17,11 +17,11 @@ export const siteConfig = {
   },
   contact: {
     address: "PMA Kakul Road, Lane No. 1, House No. 17, Abbottabad, Pakistan",
-    addressConfirmationNote: "Clinic address & contact numbers pending final client confirmation",
+    addressConfirmationNote: "Clinic address pending final client confirmation",
     phoneLandline: "0992-635606",
     mobileNumbers: ["0321-9986707", "0313-9986707"],
     mobileClarification:
-      "Supplied clinic mobile lines (pending confirmation; not assumed to be the active WhatsApp number).",
+      "Message either clinic number directly on WhatsApp.",
     email: "gulromangul@gmail.com",
     openingHours: "Confirmed clinic hours pending client verification — please enquire via WhatsApp.",
     googleMapsUrl:

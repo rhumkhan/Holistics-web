@@ -1,0 +1,84 @@
+:root {
+  --announcement-h: 2.4rem;
+  --header-top: calc(var(--announcement-h) + .8rem);
+  --page-gutter: max(clamp(1.15rem, 4vw, 4rem), calc((100vw - 90rem) / 2 + clamp(1.15rem, 4vw, 4rem)));
+  --v2-forest-deep: #0F2A14;
+  --v2-forest: #173704;
+  --v2-emerald: var(--v2-forest);
+  --v2-sage: var(--v2-sage-light);
+  --v2-ivory: #F8F5EC;
+  --v2-cream: #FFFDF7;
+  --v2-antique-gold: #B8964E;
+  --v2-champagne: #E6D3A3;
+  --v2-sand-light: #F1E9DD;
+  --v2-sand-dark: #665A4A;
+  --v2-clay-light: #E1C5B6;
+  --v2-clay-dark: #6B3B30;
+  --v2-sage-light: #E4E9DD;
+  --v2-sage-dark: #44513E;
+  --v2-stone-light: #E7E1D8;
+  --v2-stone-dark: #4A453D;
+  --v2-charcoal: var(--v2-forest-deep);
+  --v2-warm-grey: var(--v2-stone-dark);
+  --v2-white: var(--v2-cream);
+  --v2-text-body: color-mix(in srgb, var(--v2-forest-deep) 80%, transparent);
+  --v2-text-on-dark: color-mix(in srgb, var(--v2-ivory) 84%, transparent);
+  --v2-forest-03: color-mix(in srgb, var(--v2-forest) 3%, transparent);
+  --v2-forest-08: color-mix(in srgb, var(--v2-forest) 8%, transparent);
+  --v2-forest-deep-05: color-mix(in srgb, var(--v2-forest-deep) 5%, transparent);
+  --v2-forest-deep-08: color-mix(in srgb, var(--v2-forest-deep) 8%, transparent);
+  --v2-forest-10: color-mix(in srgb, var(--v2-forest-deep) 10%, transparent);
+  --v2-forest-12: color-mix(in srgb, var(--v2-forest-deep) 12%, transparent);
+  --v2-forest-18: color-mix(in srgb, var(--v2-forest-deep) 18%, transparent);
+  --v2-forest-24: color-mix(in srgb, var(--v2-forest-deep) 24%, transparent);
+  --v2-forest-deep-54: color-mix(in srgb, var(--v2-forest-deep) 54%, transparent);
+  --v2-forest-deep-55: color-mix(in srgb, var(--v2-forest-deep) 55%, transparent);
+  --v2-forest-deep-76: color-mix(in srgb, var(--v2-forest-deep) 76%, transparent);
+  --v2-forest-deep-82: color-mix(in srgb, var(--v2-forest-deep) 82%, transparent);
+  --v2-forest-deep-92: color-mix(in srgb, var(--v2-forest-deep) 92%, transparent);
+  --v2-forest-35: color-mix(in srgb, var(--v2-forest) 35%, transparent);
+  --v2-forest-65: color-mix(in srgb, var(--v2-forest-deep) 65%, transparent);
+  --v2-gold-15: color-mix(in srgb, var(--v2-antique-gold) 15%, transparent);
+  --v2-gold-25: color-mix(in srgb, var(--v2-antique-gold) 25%, transparent);
+  --v2-gold-30: color-mix(in srgb, var(--v2-champagne) 30%, transparent);
+  --v2-gold-35: color-mix(in srgb, var(--v2-antique-gold) 35%, transparent);
+  --v2-gold-62: color-mix(in srgb, var(--v2-champagne) 62%, transparent);
+  --v2-gold-68: color-mix(in srgb, var(--v2-antique-gold) 68%, transparent);
+  --v2-gold-70: color-mix(in srgb, var(--v2-champagne) 70%, transparent);
+  --v2-ivory-10: color-mix(in srgb, var(--v2-cream) 10%, transparent);
+  --v2-ivory-16: color-mix(in srgb, var(--v2-cream) 16%, transparent);
+  --v2-ivory-20: color-mix(in srgb, var(--v2-cream) 20%, transparent);
+  --v2-ivory-25: color-mix(in srgb, var(--v2-cream) 25%, transparent);
+  --v2-ivory-35: color-mix(in srgb, var(--v2-ivory) 35%, transparent);
+  --v2-ivory-45: color-mix(in srgb, var(--v2-ivory) 45%, transparent);
+  --v2-ivory-55: color-mix(in srgb, var(--v2-ivory) 55%, transparent);
+  --v2-ivory-62: color-mix(in srgb, var(--v2-cream) 62%, transparent);
+  --v2-ivory-65: color-mix(in srgb, var(--v2-ivory) 65%, transparent);
+  --v2-ivory-70: color-mix(in srgb, var(--v2-ivory) 70%, transparent);
+  --v2-ivory-76: color-mix(in srgb, var(--v2-cream) 76%, transparent);
+  --v2-ivory-82: color-mix(in srgb, var(--v2-ivory) 82%, transparent);
+  --v2-ivory-90: color-mix(in srgb, var(--v2-ivory) 90%, transparent);
+  --v2-sage-78: color-mix(in srgb, var(--v2-sage-light) 78%, transparent);
+  --v2-brand-shadow: 0 1px 4px var(--v2-forest-24);
+  --v2-font-editorial: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --v2-font-body: var(--font-dm-sans), system-ui, sans-serif;
+  --v2-space-section: clamp(6rem, 8vw, 8.75rem);
+  --v2-radius-frame: 2.5rem;
+  --v2-radius-card: 1.25rem;
+  --v2-radius-image: 1.5rem;
+  --v2-radius-pill: 999px;
+  --v2-shadow-soft: 0 20px 56px color-mix(in srgb, var(--v2-stone-dark) 12%, transparent);
+  --v2-shadow-frame: 0 26px 72px color-mix(in srgb, var(--v2-stone-dark) 18%, transparent);
+  --v2-motion-fast: 280ms;
+  --v2-motion-base: 520ms;
+  --v2-motion-slow: 750ms;
+  --v2-motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --v2-motion-reveal: 550ms;
+  --v2-motion-image: 800ms;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --v2-space-section: clamp(4rem, 11vw, 5rem);
+  }
+}

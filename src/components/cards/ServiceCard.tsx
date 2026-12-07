@@ -3,7 +3,6 @@ import { ArrowUpRight } from "lucide-react";
 import type { ServiceItem } from "@/data/services";
 import { getWhatsAppUrl, whatsappMessages } from "@/config/whatsapp";
 import { SiteImage } from "@/components/images/SiteImage";
-import { ClipImageReveal } from "@/components/animations/ClipImageReveal";
 import { FadeUp } from "@/components/animations/RevealText";
 import { cn } from "@/lib/utils";
 
@@ -23,62 +22,60 @@ export function ServiceCard({
   className,
 }: ServiceCardProps) {
   return (
-    <FadeUp
-      delay={Math.min((index % 4) * 0.06, 0.18)}
-      className={cn("h-full", className)}
-    >
-      <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-gold/20 bg-clean-white transition-all duration-500 hover:border-gold/55 hover:shadow-[0_24px_54px_-18px_rgba(23,55,4,0.16)]">
+    <FadeUp delay={Math.min((index % 4) * 0.055, 0.16)} className={cn("h-full", className)}>
+      <article
+        className={cn(
+          "group relative isolate flex h-full min-h-[22rem] overflow-hidden bg-forest-deep text-ivory sm:min-h-[26rem]",
+          compact && featured && "lg:min-h-[29rem]",
+          compact && !featured && "sm:min-h-[24rem]",
+          !compact && featured && "min-h-[24rem] sm:min-h-[30rem]"
+        )}
+      >
         <Link
           href={`/services/${service.slug}`}
-          className="block overflow-hidden"
+          aria-label={`Explore ${service.name}`}
+          className="absolute inset-0 z-0"
         >
-          <ClipImageReveal delay={Math.min((index % 4) * 0.05, 0.15)}>
-            <SiteImage
-              src={service.image}
-              alt={service.imageAlt}
-              aspect={featured ? "landscape" : "tall"}
-              hoverZoom
-              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-            />
-          </ClipImageReveal>
+          <SiteImage
+            src={service.image}
+            alt={service.imageAlt}
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            hoverZoom
+            className="absolute inset-0 h-full w-full"
+          />
+          <span className="photo-card-overlay absolute inset-0 transition-opacity duration-[var(--motion-base)] group-hover:opacity-90" />
         </Link>
 
-        <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
-          <div>
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-botanical">
-                {service.category}
-              </span>
-              <span className="text-[10px] uppercase tracking-[0.14em] text-warm-grey">
-                0{index + 1}
-              </span>
-            </div>
+        <div className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between p-5 sm:p-7">
+          <span className="rounded-full border border-ivory/40 bg-forest/20 px-3 py-1.5 text-[9px] font-medium uppercase tracking-[0.17em] text-ivory backdrop-blur-md">
+            {service.category}
+          </span>
+          <span className="font-editorial text-2xl text-ivory/90">{String(index + 1).padStart(2, "0")}</span>
+        </div>
 
-            <h3 className="mt-2 font-editorial text-2xl font-medium text-forest transition-colors group-hover:text-botanical sm:text-[1.65rem]">
-              <Link href={`/services/${service.slug}`}>{service.name}</Link>
-            </h3>
-
-            <p className="mt-2 text-sm leading-relaxed text-charcoal/75">
-              {compact ? service.tagline : service.shortDescription}
+        <div className="relative z-10 mt-auto w-full p-5 sm:p-7">
+          <h3 className="max-w-[16ch] font-editorial text-3xl font-medium leading-[0.98] text-ivory transition-transform duration-[var(--motion-base)] group-hover:-translate-y-1 sm:text-4xl">
+            <Link href={`/services/${service.slug}`}>{service.name}</Link>
+          </h3>
+          {!compact && (
+            <p className="mt-2 line-clamp-2 max-w-lg text-xs leading-relaxed text-ivory/80 sm:text-sm">
+              {service.shortDescription}
             </p>
-          </div>
-
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-cream pt-4">
+          )}
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-ivory/25 pt-3">
             <Link
               href={`/services/${service.slug}`}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-forest transition-colors hover:text-botanical"
+              className="group/link inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.15em] text-ivory transition-colors hover:text-gold-light"
             >
-              <span>Explore</span>
-              <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              Explore care <ArrowUpRight className="h-4 w-4 transition-transform duration-[var(--motion-fast)] group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
             </Link>
-
             <a
               href={getWhatsAppUrl(whatsappMessages.service(service.name))}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-xs font-medium text-botanical underline decoration-gold/60 underline-offset-4 transition-colors hover:text-forest"
+              className="text-[9px] font-medium uppercase tracking-[0.11em] text-ivory/75 underline decoration-gold/70 underline-offset-4 transition-colors hover:text-ivory"
             >
-              WhatsApp Enquiry
+              Ask on WhatsApp
             </a>
           </div>
         </div>

@@ -6,6 +6,7 @@ import Image from "next/image";
 import { siteImages } from "@/config/site-images";
 import { siteConfig } from "@/config/site-config";
 import { LUXURY_EASE } from "@/lib/animations";
+import { V2_DURATION, V2_REVEAL_DISTANCE, V2_STAGGER } from "@/v2/motion/tokens";
 
 const SESSION_KEY = "hhc_preloader_shown";
 
@@ -32,7 +33,7 @@ export function Preloader() {
       setVisible(true);
       hideTimer = window.setTimeout(() => {
         setVisible(false);
-      }, 950);
+      }, 720);
     });
 
     return () => {
@@ -51,10 +52,10 @@ export function Preloader() {
           initial={{ opacity: 1, y: "0%" }}
           exit={{
             y: "-100%",
-            transition: { duration: 0.75, ease: LUXURY_EASE },
+            transition: { duration: V2_DURATION.base, ease: LUXURY_EASE },
           }}
           aria-hidden="true"
-          className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-forest px-6 text-ivory"
+          className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[var(--v2-forest-deep)] px-6 text-ivory"
         >
           <div className="relative flex flex-col items-center">
             <div className="relative flex h-32 w-32 items-center justify-center sm:h-36 sm:w-36">
@@ -67,7 +68,7 @@ export function Preloader() {
                   cy="60"
                   r="56"
                   fill="none"
-                  stroke="rgba(185, 155, 91, 0.22)"
+                  stroke="var(--v2-gold-25)"
                   strokeWidth="1"
                 />
                 <motion.circle
@@ -75,26 +76,26 @@ export function Preloader() {
                   cy="60"
                   r="56"
                   fill="none"
-                  stroke="#B99B5B"
+                  stroke="var(--v2-antique-gold)"
                   strokeWidth="1.5"
                   strokeLinecap="round"
                   initial={{ pathLength: 0 }}
                   animate={{ pathLength: 1 }}
-                  transition={{ duration: 0.85, ease: LUXURY_EASE }}
+                  transition={{ duration: V2_DURATION.base, ease: LUXURY_EASE }}
                 />
               </svg>
 
               <motion.div
                 initial={{ opacity: 0, scale: 0.88 }}
                 animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.55, ease: LUXURY_EASE }}
+                transition={{ duration: V2_DURATION.fast, ease: LUXURY_EASE }}
                 className="relative h-24 w-24 overflow-hidden rounded-full border border-gold/40 bg-forest-deep p-0.5 sm:h-28 sm:w-28"
               >
                 <Image
                   src={siteImages.logo}
                   alt={siteConfig.brandName}
                   fill
-                  priority
+                  loading="eager"
                   sizes="112px"
                   className="rounded-full object-cover"
                 />
@@ -102,9 +103,9 @@ export function Preloader() {
             </div>
 
             <motion.div
-              initial={{ opacity: 0, y: 12 }}
+              initial={{ opacity: 0, y: V2_REVEAL_DISTANCE }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2, ease: LUXURY_EASE }}
+              transition={{ duration: V2_DURATION.base, delay: V2_STAGGER, ease: LUXURY_EASE }}
               className="mt-6 text-center"
             >
               <p className="font-editorial text-2xl tracking-wide text-ivory sm:text-3xl">

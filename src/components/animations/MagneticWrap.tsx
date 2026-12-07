@@ -46,7 +46,7 @@ export function MagneticWrap({
         transform: `translate3d(${offset.x}px, ${offset.y}px, 0)`,
       }}
       className={cn(
-        "transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform",
+        "transition-transform duration-[var(--motion-fast)] ease-[var(--motion-ease)] will-change-transform",
         className
       )}
     >

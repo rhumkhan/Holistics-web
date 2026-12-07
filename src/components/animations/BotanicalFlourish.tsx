@@ -1,8 +1,9 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { LUXURY_EASE, viewportReveal } from "@/lib/animations";
 import { cn } from "@/lib/utils";
+import { V2_DURATION, V2_STAGGER } from "@/v2/motion/tokens";
 
 export function BotanicalFlourish({
   className,
@@ -11,12 +12,13 @@ export function BotanicalFlourish({
   className?: string;
   tone?: "gold" | "forest" | "ivory";
 }) {
+  const shouldReduceMotion = useReducedMotion();
   const strokeColor =
     tone === "ivory"
-      ? "rgba(246, 241, 228, 0.45)"
+      ? "var(--v2-ivory-45)"
       : tone === "forest"
-        ? "rgba(23, 55, 4, 0.35)"
-        : "rgba(185, 155, 91, 0.7)";
+        ? "var(--v2-forest-35)"
+        : "var(--v2-antique-gold)";
 
   return (
     <div
@@ -30,37 +32,37 @@ export function BotanicalFlourish({
           stroke={strokeColor}
           strokeWidth="1.2"
           strokeLinecap="round"
-          initial={{ pathLength: 0, opacity: 0 }}
+          initial={shouldReduceMotion ? false : { pathLength: 0, opacity: 0 }}
           whileInView={{ pathLength: 1, opacity: 1 }}
           viewport={viewportReveal}
-          transition={{ duration: 0.95, ease: LUXURY_EASE }}
+          transition={{ duration: shouldReduceMotion ? 0 : V2_DURATION.base, ease: LUXURY_EASE }}
         />
         <motion.path
           d="M32 4C29.5 8.5 29.5 13 32 18C34.5 13 34.5 8.5 32 4Z"
           stroke={strokeColor}
           strokeWidth="1.2"
-          initial={{ pathLength: 0, opacity: 0 }}
+          initial={shouldReduceMotion ? false : { pathLength: 0, opacity: 0 }}
           whileInView={{ pathLength: 1, opacity: 1 }}
           viewport={viewportReveal}
-          transition={{ duration: 0.85, delay: 0.12, ease: LUXURY_EASE }}
+          transition={{ duration: shouldReduceMotion ? 0 : V2_DURATION.base, delay: shouldReduceMotion ? 0 : V2_STAGGER, ease: LUXURY_EASE }}
         />
         <motion.path
           d="M20 9C21 12.5 23.5 14.5 28 14.5C26.5 11 23.5 9 20 9Z"
           stroke={strokeColor}
           strokeWidth="1.1"
-          initial={{ pathLength: 0, opacity: 0 }}
+          initial={shouldReduceMotion ? false : { pathLength: 0, opacity: 0 }}
           whileInView={{ pathLength: 1, opacity: 1 }}
           viewport={viewportReveal}
-          transition={{ duration: 0.78, delay: 0.2, ease: LUXURY_EASE }}
+          transition={{ duration: shouldReduceMotion ? 0 : V2_DURATION.base, delay: shouldReduceMotion ? 0 : V2_STAGGER * 2, ease: LUXURY_EASE }}
         />
         <motion.path
           d="M44 9C43 12.5 40.5 14.5 36 14.5C37.5 11 40.5 9 44 9Z"
           stroke={strokeColor}
           strokeWidth="1.1"
-          initial={{ pathLength: 0, opacity: 0 }}
+          initial={shouldReduceMotion ? false : { pathLength: 0, opacity: 0 }}
           whileInView={{ pathLength: 1, opacity: 1 }}
           viewport={viewportReveal}
-          transition={{ duration: 0.78, delay: 0.2, ease: LUXURY_EASE }}
+          transition={{ duration: shouldReduceMotion ? 0 : V2_DURATION.base, delay: shouldReduceMotion ? 0 : V2_STAGGER * 2, ease: LUXURY_EASE }}
         />
       </svg>
       <span className="h-px flex-1 bg-gradient-to-l from-transparent to-gold/40" />

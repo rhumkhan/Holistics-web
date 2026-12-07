@@ -1,48 +1,143 @@
 @import "tailwindcss";
 
 :root {
-  --hhc-forest: #173704;
-  --hhc-forest-deep: #0f2602;
-  --hhc-botanical: #5E7A09;
-  --hhc-ivory: #F6F1E4;
-  --hhc-cream: #EDE5D0;
-  --hhc-gold: #B99B5B;
-  --hhc-gold-light: #D6BE86;
-  --hhc-grey: #8C877B;
-  --hhc-charcoal: #2A2B26;
-  --hhc-white: #FCFBF8;
+  --hhc-deep-forest: var(--v2-forest-deep);
+  --hhc-forest: var(--v2-forest);
+  --hhc-forest-deep: var(--v2-forest-deep);
+  --hhc-botanical: var(--v2-forest);
+  --hhc-sage: var(--v2-sage);
+  --hhc-sand-light: var(--v2-sand-light);
+  --hhc-sand-dark: var(--v2-sand-dark);
+  --hhc-clay-light: var(--v2-clay-light);
+  --hhc-clay-dark: var(--v2-clay-dark);
+  --hhc-sage-light: var(--v2-sage-light);
+  --hhc-sage-dark: var(--v2-sage-dark);
+  --hhc-stone-light: var(--v2-stone-light);
+  --hhc-stone-dark: var(--v2-stone-dark);
+  --hhc-ivory: var(--v2-ivory);
+  --hhc-cream: var(--v2-cream);
+  --hhc-gold: var(--v2-antique-gold);
+  --hhc-gold-light: var(--v2-champagne);
+  --hhc-grey: var(--v2-warm-grey);
+  --hhc-charcoal: var(--v2-charcoal);
+  --hhc-white: var(--v2-white);
+  --motion-fast: var(--v2-motion-fast);
+  --motion-base: var(--v2-motion-base);
+  --motion-slow: var(--v2-motion-slow);
+  --motion-ease: var(--v2-motion-ease);
 }
 
 @theme inline {
   --color-forest: var(--hhc-forest);
   --color-forest-deep: var(--hhc-forest-deep);
   --color-botanical: var(--hhc-botanical);
+  --color-emerald: var(--hhc-botanical);
+  --color-sage: var(--hhc-sage);
   --color-ivory: var(--hhc-ivory);
   --color-cream: var(--hhc-cream);
+  --color-sand: var(--hhc-gold);
+  --color-earth-sand: var(--hhc-sand-light);
+  --color-earth-sage: var(--hhc-sage-light);
+  --color-earth-stone: var(--hhc-stone-light);
+  --color-earth-clay: var(--hhc-clay-light);
   --color-gold: var(--hhc-gold);
   --color-gold-light: var(--hhc-gold-light);
+  --color-champagne: var(--hhc-gold-light);
   --color-warm-grey: var(--hhc-grey);
   --color-charcoal: var(--hhc-charcoal);
   --color-clean-white: var(--hhc-white);
 
   --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
   --font-sans: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
+
+  --default-transition-duration: var(--motion-fast);
+  --default-transition-timing-function: var(--motion-ease);
+}
+
+@utility transition-motion-fast {
+  transition-duration: var(--motion-fast);
+  transition-timing-function: var(--motion-ease);
+}
+
+@utility transition-motion-base {
+  transition-duration: var(--motion-base);
+  transition-timing-function: var(--motion-ease);
+}
+
+@utility transition-motion-slow {
+  transition-duration: var(--motion-slow);
+  transition-timing-function: var(--motion-ease);
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 6.5rem;
   background-color: var(--hhc-ivory);
   color: var(--hhc-charcoal);
+}
+
+.ambient-background {
+  background-color: var(--hhc-ivory);
+}
+
+.botanical-ornament {
+  position: absolute;
+  height: min(82vh, 48rem);
+  width: auto;
+  overflow: visible;
+  opacity: 0.045;
+  will-change: transform;
+}
+
+.botanical-ornament--right {
+  top: 8%;
+  right: max(-7rem, calc((100vw - 92rem) / 2));
+  animation: botanical-drift 24s ease-in-out infinite alternate;
+}
+
+.botanical-ornament--left {
+  bottom: -8%;
+  left: max(-7rem, calc((100vw - 92rem) / 2));
+  height: min(62vh, 37rem);
+  opacity: 0.025;
+  animation: botanical-drift-reverse 29s ease-in-out infinite alternate;
+}
+
+@keyframes botanical-drift {
+  from { transform: translate3d(0, -0.6rem, 0) rotate(-1.5deg); }
+  to { transform: translate3d(0.35rem, 0.7rem, 0) rotate(1deg); }
+}
+
+@keyframes botanical-drift-reverse {
+  from { transform: translate3d(0, 0.4rem, 0) rotate(1deg); }
+  to { transform: translate3d(-0.3rem, -0.5rem, 0) rotate(-1.2deg); }
+}
+
+@media (max-width: 640px) {
+  .botanical-ornament {
+    height: min(52vh, 25rem);
+    opacity: 0.025;
+    right: -6rem;
+  }
+
+  .botanical-ornament--left {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
+
+  .botanical-ornament {
+    animation: none;
+    will-change: auto;
+  }
 }
 
 body {
-  background-color: transparent;
+  background-color: var(--hhc-ivory);
   color: var(--hhc-charcoal);
   font-family: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
   overflow-x: hidden;
@@ -62,16 +157,72 @@ body {
 
 .eyebrow-label {
   font-family: var(--font-dm-sans), system-ui, sans-serif;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 500;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
 }
 
 /* Subtle organic grain texture overlay using pure CSS SVG data URI */
 .organic-grain {
-  background-image: radial-gradient(rgba(23, 55, 4, 0.04) 1px, transparent 0);
-  background-size: 24px 24px;
+  background-image: radial-gradient(var(--v2-forest-03) 1px, transparent 0);
+  background-size: 28px 28px;
+}
+
+.section-space {
+  padding-block: clamp(5rem, 9vw, 9rem);
+}
+
+.section-container {
+  width: min(100% - 3rem, 86rem);
+  margin-inline: auto;
+}
+
+.hero-image-overlay {
+  background: linear-gradient(90deg, var(--v2-forest-deep-82) 0%, var(--v2-forest-deep-54) 42%, var(--v2-forest-deep-05) 100%);
+}
+
+.hero-image-overlay-bottom {
+  background: linear-gradient(0deg, var(--v2-forest-deep-76) 0%, var(--v2-forest-deep-08) 50%, transparent 100%);
+}
+
+.photo-card-overlay {
+  background: linear-gradient(180deg, var(--v2-forest-deep-08) 0%, var(--v2-forest-18) 38%, var(--v2-forest-deep-92) 100%);
+}
+
+.gold-hairline {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--hhc-gold), var(--hhc-gold-light), transparent);
+}
+
+/* Editorial visual language shared by every route. */
+main h2, main h3 {
+  text-wrap: balance;
+}
+
+main p {
+  text-wrap: pretty;
+}
+
+main section {
+  scroll-margin-top: 6.5rem;
+}
+
+main a:focus-visible,
+main button:focus-visible {
+  outline: 2px solid var(--hhc-gold);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a, button {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.editorial-rule {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--v2-forest-24), transparent);
 }
 
 /* Hairline botanical gradient border */
@@ -80,9 +231,9 @@ body {
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(185, 155, 91, 0.55) 25%,
-    rgba(185, 155, 91, 0.9) 50%,
-    rgba(185, 155, 91, 0.55) 75%,
+    var(--v2-gold-35) 25%,
+    var(--v2-gold-68) 50%,
+    var(--v2-gold-35) 75%,
     transparent 100%
   );
 }
@@ -97,10 +248,10 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(94, 122, 9, 0.35);
+  background: var(--v2-forest-35);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(23, 55, 4, 0.65);
+  background: var(--v2-forest-65);
 }

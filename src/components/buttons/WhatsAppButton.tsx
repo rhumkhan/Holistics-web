@@ -29,6 +29,7 @@ type ButtonSize = "sm" | "md" | "lg";
 
 interface WhatsAppButtonProps {
   message?: string;
+  phoneNumber?: string;
   label?: string;
   variant?: ButtonVariant;
   size?: ButtonSize;
@@ -39,15 +40,16 @@ interface WhatsAppButtonProps {
   children?: ReactNode;
 }
 
+const goldButtonStyle =
+  "bg-[linear-gradient(105deg,var(--v2-antique-gold),var(--v2-champagne))] text-forest-deep shadow-[0_10px_28px_-10px_var(--v2-forest-18)] border border-[var(--v2-gold-70)] hover:-translate-y-0.5 hover:shadow-[0_9px_24px_var(--v2-forest-18)]";
+
 const variantStyles: Record<ButtonVariant, string> = {
-  primary:
-    "bg-botanical text-clean-white hover:bg-forest shadow-[0_10px_28px_-10px_rgba(23,55,4,0.45)] border border-botanical/80",
+  primary: goldButtonStyle,
   forest:
-    "bg-forest text-ivory hover:bg-forest-deep shadow-[0_12px_32px_-12px_rgba(23,55,4,0.5)] border border-gold/30",
-  gold:
-    "bg-gold text-forest-deep hover:bg-gold-light shadow-[0_10px_28px_-10px_rgba(185,155,91,0.45)] border border-gold/60",
+    "bg-forest-deep text-ivory hover:bg-forest shadow-[0_12px_32px_-12px_var(--v2-forest-35)] border border-sand/35",
+  gold: goldButtonStyle,
   outline:
-    "bg-transparent text-forest border border-forest/35 hover:border-forest hover:bg-forest hover:text-ivory",
+    "bg-transparent text-forest border border-forest/25 hover:border-forest hover:bg-forest hover:text-ivory",
   "outline-light":
     "bg-clean-white/5 text-ivory border border-ivory/35 hover:bg-ivory hover:text-forest backdrop-blur-sm",
   ghost:
@@ -62,6 +64,7 @@ const sizeStyles: Record<ButtonSize, string> = {
 
 export function WhatsAppButton({
   message = whatsappMessages.general,
+  phoneNumber,
   label = "Enquire on WhatsApp",
   variant = "primary",
   size = "md",
@@ -71,7 +74,7 @@ export function WhatsAppButton({
   className,
   children,
 }: WhatsAppButtonProps) {
-  const href = getWhatsAppUrl(message);
+  const href = getWhatsAppUrl(message, phoneNumber);
 
   const linkNode = (
     <a
@@ -79,20 +82,20 @@ export function WhatsAppButton({
       target="_blank"
       rel="noopener noreferrer"
       className={cn(
-        "group relative inline-flex items-center justify-center gap-2.5 rounded-full font-medium uppercase transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold",
+        "group relative inline-flex items-center justify-center gap-2.5 rounded-full font-medium uppercase transition-all duration-[var(--motion-fast)] ease-[var(--motion-ease)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold",
         variantStyles[variant],
         sizeStyles[size],
         className
       )}
     >
       {showIcon && (
-        <WhatsAppIcon className="transition-transform duration-300 group-hover:scale-110" />
+        <WhatsAppIcon className="transition-transform duration-[var(--motion-fast)] group-hover:scale-110" />
       )}
       <span>{children ?? label}</span>
       {showArrow && (
         <ArrowUpRight
           aria-hidden="true"
-          className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+          className="h-3.5 w-3.5 transition-transform duration-[var(--motion-fast)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
         />
       )}
     </a>

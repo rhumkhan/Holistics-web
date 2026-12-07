@@ -1,16 +1,20 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowRight, Compass, HeartHandshake, Leaf, Sparkles } from "lucide-react";
 import { siteImages } from "@/config/site-images";
 import { siteConfig } from "@/config/site-config";
 import { practitioners } from "@/data/doctors";
-import { PageHeaderBanner } from "@/components/sections/PageHeaderBanner";
-import { FinalCTASection } from "@/components/sections/FinalCTASection";
+import { PageHero } from "@/v2/components/layout/PageHero";
+import { FinalCTA } from "@/v2/components/layout/FinalCTA";
+import { OrganicDivider } from "@/v2/components/graphics/OrganicDivider";
+import { LeafWatermark } from "@/v2/components/graphics/LeafWatermark";
+import { SectionHeading } from "@/v2/components/ui/SectionHeading";
 import { SiteImage } from "@/components/images/SiteImage";
-import { FadeUp } from "@/components/animations/RevealText";
 import { ClipImageReveal } from "@/components/animations/ClipImageReveal";
-import { BotanicalFlourish } from "@/components/animations/BotanicalFlourish";
+import { ReadMore } from "@/components/sections/ReadMore";
+import { Reveal } from "@/v2/motion/Reveal";
+import { Stagger, StaggerItem } from "@/v2/motion/Stagger";
+import { V2_STAGGER } from "@/v2/motion/tokens";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -19,254 +23,176 @@ export const metadata: Metadata = {
 };
 
 const valuesList = [
-  {
-    icon: Leaf,
-    title: "Rooted in Nature",
-    description:
-      "We draw inspiration from botanical, homeopathic, and classical Eastern wisdom that respects the body's own pace.",
-  },
-  {
-    icon: HeartHandshake,
-    title: "Unhurried Listening",
-    description:
-      "Consultations are structured for thoughtful dialogue rather than rushed clinical turnover.",
-  },
-  {
-    icon: Compass,
-    title: "Honest Clarity",
-    description:
-      "We publish only verified claims and transparently label clinical details, hours, and services awaiting client confirmation.",
-  },
-  {
-    icon: Sparkles,
-    title: "Whole-Person Harmony",
-    description:
-      "Every pathway considers physical ease, nutrition, emotional steadiness, and restful living together.",
-  },
+  { icon: Leaf, title: "Rooted in Nature", description: "We draw inspiration from botanical, homeopathic, and classical Eastern wisdom that respects the body's own pace." },
+  { icon: HeartHandshake, title: "Unhurried Listening", description: "Consultations are structured for thoughtful dialogue rather than rushed clinical turnover." },
+  { icon: Compass, title: "Honest Clarity", description: "We publish only verified claims and transparently label clinical details, hours, and services awaiting client confirmation." },
+  { icon: Sparkles, title: "Whole-Person Harmony", description: "Every pathway considers physical ease, nutrition, emotional steadiness, and restful living together." },
+];
+
+const dimensions = [
+  { label: "01", title: "Physical body", text: "Supporting daily comfort, movement, digestion, and restful sleep rhythms through natural nourishment and gentle therapies." },
+  { label: "02", title: "Clarity of mind", text: "Providing clear educational understanding so visitors feel informed and empowered without fear or overwhelm." },
+  { label: "03", title: "Quiet spirit", text: "Offering sanctuary spaces with warm timber, linen, and calm acoustics." },
+  { label: "04", title: "Emotional ease", text: "Listening respectfully to how stress, seasons, and life transitions weave into physical vitality." },
 ];
 
 export default function AboutPage() {
   return (
     <>
-      <PageHeaderBanner
+      <PageHero
+        image={siteImages.clinic.entry}
         eyebrow="About Holistic Health Curative"
         title="Where natural care meets"
-        italicWord="serene stillness."
+        accent="serene stillness."
         description="A sanctuary in Abbottabad integrating Homeopathy, Nutrition, Traditional Chinese Medicine, and restorative therapies around the whole individual."
         breadcrumbs={[{ label: "About Us" }]}
       />
 
-      {/* Section 1: About HHC & Our History */}
-      <section className="bg-ivory/[0.76] py-20 sm:py-24 lg:py-28">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-16 lg:px-10">
-          <div className="lg:col-span-6">
-            <FadeUp>
-              <div className="flex items-center gap-3.5">
-                <div className="relative h-12 w-12 overflow-hidden rounded-full border border-gold/50 bg-forest">
-                  <Image
-                    src={siteImages.logo}
-                    alt={`${siteConfig.brandName} emblem`}
-                    fill
-                    sizes="48px"
-                    className="rounded-full object-cover"
-                  />
-                </div>
-                <span className="eyebrow-label text-botanical">
-                  Our History &amp; Heritage
-                </span>
-              </div>
-
-              <h2 className="mt-6 font-editorial text-4xl font-normal leading-[1.08] text-forest sm:text-5xl">
-                Stewarding holistic wellness in{" "}
-                <em className="italic text-botanical">Abbottabad</em>
-              </h2>
-
-              <p className="mt-6 text-base leading-relaxed text-charcoal/85 sm:text-lg">
-                Holistic Health Curative (HHC) was envisioned as a warm, calm,
-                and thoughtfully curated wellness centre in Abbottabad, Pakistan.
-                Clinic reference records note its founding in{" "}
-                <strong className="font-medium text-forest">
-                  {siteConfig.established.year}
-                </strong>{" "}
-                (subject to final client archive confirmation).
-              </p>
-
-              <p className="mt-4 text-base leading-relaxed text-charcoal/80">
-                Rather than separating physical discomfort from nourishment,
-                stress, sleep, or emotional rhythm, the centre brings together
-                distinct natural modalities—from Homeopathy and Nutrition to
-                Traditional Chinese Medicine, Acupuncture, and gentle Beauty
-                &amp; Therapy rituals—inside quiet, natural-material rooms.
-              </p>
-
-              <div className="mt-8 rounded-2xl border border-gold/30 bg-clean-white/80 p-5 text-xs leading-relaxed text-warm-grey">
-                <strong className="font-semibold uppercase tracking-[0.14em] text-forest">
-                  Transparency Note:
-                </strong>{" "}
-                Specific archival dates, practitioner biographies, and current
-                service availability are marked pending final confirmation by
-                HHC&apos;s clinic partners.
-              </div>
-            </FadeUp>
-          </div>
-
-          <div className="lg:col-span-6">
-            <ClipImageReveal className="rounded-3xl border border-gold/30 shadow-[0_28px_60px_-20px_rgba(23,55,4,0.2)]">
+      <section className="v2-section">
+        <div className="v2-shell-width grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
+          <div className="relative lg:col-span-7">
+            <ClipImageReveal className="overflow-hidden rounded-t-[10rem] rounded-b-2xl sm:rounded-t-[15rem]">
               <SiteImage
                 src={siteImages.clinic.reception}
                 alt="Holistic Health Curative reception lounge in warm stone and forest tones"
                 aspect="landscape"
-                sizes="(max-width: 1024px) 100vw, 48vw"
+                sizes="(max-width: 1024px) 100vw, 58vw"
               />
             </ClipImageReveal>
+            <Reveal delay={V2_STAGGER} className="v2-card absolute bottom-4 right-4 max-w-[15rem] p-4 sm:bottom-8 sm:right-8 sm:p-6">
+              <p className="v2-eyebrow">Our beginning</p>
+              <p className="v2-display mt-2 text-4xl leading-none text-[var(--v2-forest)]">{siteConfig.established.year}</p>
+              <p className="mt-1.5 text-[10px] leading-relaxed text-[var(--v2-warm-grey)]">{siteConfig.established.confirmationNote}</p>
+            </Reveal>
           </div>
+          <Reveal delay={V2_STAGGER} className="lg:col-span-5">
+            <SectionHeading
+              eyebrow="A quieter kind of care"
+              title="Stewarding holistic wellness in"
+              accent="Abbottabad."
+            >
+              <p>
+                Holistic Health Curative was envisioned as a warm, calm wellness centre in Abbottabad.
+              </p>
+            </SectionHeading>
+            <ReadMore label="Read our story">
+              <div className="space-y-4 pt-4 text-sm leading-7 text-[var(--v2-text-body)] sm:text-base">
+                <p>Holistic Health Curative (HHC) was envisioned as a warm, calm, and thoughtfully curated wellness centre in Abbottabad, Pakistan. Clinic reference records note its founding in {siteConfig.established.year} (subject to final client archive confirmation).</p>
+                <p>Rather than separating physical discomfort from nourishment, stress, sleep, or emotional rhythm, the centre brings together Homeopathy, Nutrition, Traditional Chinese Medicine, Acupuncture, and Beauty &amp; Therapy rituals.</p>
+                <p>Specific archival dates, practitioner biographies, and current service availability remain pending final confirmation by HHC&apos;s clinic partners.</p>
+              </div>
+            </ReadMore>
+          </Reveal>
         </div>
       </section>
 
-      {/* Section 2: Philosophy & Holistic Approach */}
-      <section className="bg-forest/[0.84] py-20 text-ivory sm:py-24 lg:py-28">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-          <FadeUp className="mx-auto max-w-3xl text-center">
-            <p className="eyebrow-label text-gold-light">Our Philosophy</p>
-            <h2 className="mt-4 font-editorial text-4xl font-normal leading-[1.08] sm:text-5xl">
-              Body, Mind, Spirit &amp;{" "}
-              <em className="italic text-gold-light">Emotions</em>
-            </h2>
-            <p className="mt-5 text-base leading-relaxed text-ivory/80 sm:text-lg">
-              True wellbeing extends beyond the absence of temporary symptoms.
-              Our holistic approach treats each visitor as an interconnected
-              whole, adapting conversation and restorative care to the season of
-              life you are in.
-            </p>
-          </FadeUp>
-
-          <BotanicalFlourish className="mx-auto my-12 max-w-md" tone="ivory" />
-
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              {
-                label: "01 • Physical Body",
-                text: "Supporting daily comfort, movement, digestion, and restful sleep rhythms through natural nourishment and gentle therapies.",
-              },
-              {
-                label: "02 • Clarity of Mind",
-                text: "Providing clear educational understanding so visitors feel informed and empowered without fear or overwhelm.",
-              },
-              {
-                label: "03 • Quiet Spirit",
-                text: "Offering sanctuary spaces—warm timber, linen, and calm acoustics—where nervous tension can naturally settle.",
-              },
-              {
-                label: "04 • Emotional Ease",
-                text: "Listening respectfully to how stress, seasons, and life transitions weave into physical vitality.",
-              },
-            ].map((item, idx) => (
-              <FadeUp key={item.label} delay={idx * 0.08}>
-                <div className="h-full rounded-2xl border border-gold/25 bg-forest-deep/65 p-7">
-                  <p className="eyebrow-label text-gold-light">{item.label}</p>
-                  <p className="mt-4 text-sm leading-relaxed text-ivory/80">
-                    {item.text}
-                  </p>
-                </div>
-              </FadeUp>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Section 3: Our Values */}
-      <section className="bg-ivory/[0.76] py-20 sm:py-24 lg:py-28">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-          <FadeUp className="max-w-2xl">
-            <p className="eyebrow-label text-botanical">Our Core Values</p>
-            <h2 className="mt-4 font-editorial text-4xl font-normal text-forest sm:text-5xl">
-              Guided by gentleness &amp;{" "}
-              <em className="italic text-botanical">clinical integrity</em>
-            </h2>
-          </FadeUp>
-
-          <div className="mt-12 grid gap-6 md:grid-cols-2">
-            {valuesList.map((val, idx) => {
-              const Icon = val.icon;
+      <OrganicDivider from="ivory" tone="sage" />
+      <section className="v2-section v2-tint-band relative overflow-hidden">
+        <LeafWatermark className="absolute -right-24 top-10 h-96 w-80 text-[var(--v2-emerald)] opacity-[.06]" />
+        <div className="v2-shell-width relative z-10 grid gap-10 lg:grid-cols-12 lg:gap-16">
+          <Reveal className="lg:col-span-4">
+            <SectionHeading eyebrow="Our philosophy" title="Body, mind, spirit &" accent="emotions.">
+              <p>
+                We see each visitor as an interconnected whole, adapting conversation and restorative care to the season of life they are in.
+              </p>
+            </SectionHeading>
+          </Reveal>
+          <Stagger className="divide-y divide-[var(--v2-forest)]/15 border-y border-[var(--v2-forest)]/15 lg:col-span-7 lg:col-start-6">
+            {dimensions.map((item) => {
+              const words = item.text.trim().split(/\s+/);
+              const preview = words.slice(0, 10).join(" ");
+              const continuation = words.slice(10).join(" ");
               return (
-                <FadeUp key={val.title} delay={idx * 0.07}>
-                  <div className="flex h-full gap-5 rounded-2xl border border-gold/25 bg-clean-white p-7">
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-gold/40 bg-ivory text-botanical">
-                      <Icon className="h-5 w-5" />
+                <StaggerItem key={item.label}>
+                  <article className="grid gap-2 py-5 sm:grid-cols-[4rem_1fr] sm:gap-5 sm:py-6">
+                    <span className="font-[var(--v2-font-editorial)] text-3xl text-[var(--v2-antique-gold)]">{item.label}</span>
+                    <div className="grid gap-1 sm:grid-cols-[minmax(9rem,0.7fr)_1.3fr] sm:gap-6">
+                      <h3 className="v2-display text-2xl text-[var(--v2-forest-deep)] sm:text-3xl">{item.title}</h3>
+                      <div>
+                        <p className="text-xs leading-relaxed text-[var(--v2-text-body)] sm:text-sm">{preview}{continuation && "…"}</p>
+                        {continuation && <ReadMore label="Read more"><p className="pt-3 text-xs leading-relaxed text-[var(--v2-text-body)] sm:text-sm">{continuation}</p></ReadMore>}
+                      </div>
                     </div>
-                    <div>
-                      <h3 className="font-editorial text-2xl font-medium text-forest">
-                        {val.title}
-                      </h3>
-                      <p className="mt-2 text-sm leading-relaxed text-charcoal/80">
-                        {val.description}
-                      </p>
-                    </div>
-                  </div>
-                </FadeUp>
+                  </article>
+                </StaggerItem>
               );
             })}
-          </div>
+          </Stagger>
         </div>
       </section>
 
-      {/* Section 4: Meet Our Partners Preview */}
-      <section className="bg-ivory/[0.76] py-20 sm:py-24">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div>
-              <p className="eyebrow-label text-botanical">Leadership</p>
-              <h2 className="mt-3 font-editorial text-4xl font-normal text-forest sm:text-5xl">
-                Meet our clinic partners
-              </h2>
-            </div>
-            <Link
-              href="/doctors"
-              className="group inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-forest transition-colors hover:text-botanical"
-            >
-              <span>Full Practitioner Profiles</span>
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+      <OrganicDivider from="sage" tone="ivory" />
+      <section className="v2-section">
+        <div className="v2-shell-width">
+          <Reveal className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <SectionHeading
+              eyebrow="The HHC approach"
+              title="Guided by gentleness &amp;"
+              accent="clinical integrity."
+            />
+            <p className="max-w-xs text-xs leading-relaxed text-[var(--v2-warm-grey)]">
+              Four values shape how we meet each person who visits.
+            </p>
+          </Reveal>
+          <Stagger className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {valuesList.map((value, index) => {
+              const Icon = value.icon;
+              const words = value.description.trim().split(/\s+/);
+              const preview = words.slice(0, 10).join(" ");
+              const continuation = words.slice(10).join(" ");
+              return (
+                <StaggerItem key={value.title}>
+                  <article className="v2-card flex h-full flex-col justify-between p-6">
+                    <div>
+                      <div className="flex items-center justify-between">
+                        <Icon className="h-5 w-5 text-[var(--v2-emerald)]" strokeWidth={1.3} />
+                        <span className="font-[var(--v2-font-editorial)] text-xl text-[var(--v2-antique-gold)]">0{index + 1}</span>
+                      </div>
+                      <h3 className="v2-display mt-6 text-2xl text-[var(--v2-forest-deep)]">{value.title}</h3>
+                      <p className="mt-2 text-xs leading-relaxed text-[var(--v2-text-body)]">{preview}{continuation && "…"}</p>
+                    </div>
+                    {continuation && <ReadMore label="Read more"><p className="pt-3 text-xs leading-relaxed text-[var(--v2-text-body)]">{continuation}</p></ReadMore>}
+                  </article>
+                </StaggerItem>
+              );
+            })}
+          </Stagger>
+        </div>
+      </section>
+
+      <OrganicDivider from="ivory" tone="sage" />
+      <section className="v2-section v2-tint-band">
+        <div className="v2-shell-width">
+          <Reveal className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+            <SectionHeading eyebrow="Leadership" title="Meet our" accent="clinic partners." />
+            <Link href="/doctors" className="group inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.15em] text-[var(--v2-forest-deep)] transition-colors duration-[var(--v2-motion-fast)] hover:text-[var(--v2-emerald)]">
+              Practitioner profiles <ArrowRight className="h-4 w-4 transition-transform duration-[var(--v2-motion-fast)] group-hover:translate-x-1" />
             </Link>
-          </div>
-
-          <div className="mt-10 grid gap-8 md:grid-cols-2">
-            {practitioners.map((partner) => (
-              <div
-                key={partner.id}
-                className="flex flex-col gap-6 rounded-3xl border border-gold/25 bg-clean-white p-6 sm:flex-row sm:items-center"
-              >
-                <SiteImage
-                  src={partner.image}
-                  alt={partner.imageAlt}
-                  aspect="portrait"
-                  className="w-full shrink-0 rounded-2xl sm:w-40"
-                />
-                <div>
-                  <span className="eyebrow-label text-botanical">
-                    {partner.roleLabel}
-                  </span>
-                  <h3 className="mt-2 font-editorial text-2xl font-medium text-forest">
-                    {partner.fullName}
-                  </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-charcoal/75">
-                    {partner.biography}
-                  </p>
-                  <Link
-                    href={`/doctors#${partner.slug}`}
-                    className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-botanical hover:text-forest"
-                  >
-                    <span>Explore Profile</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </Link>
-                </div>
-              </div>
+          </Reveal>
+          <Stagger className="mt-8 grid gap-8 lg:grid-cols-2 lg:gap-12">
+            {practitioners.map((partner, index) => (
+              <StaggerItem key={partner.id}>
+                <article className="v2-card grid h-full grid-cols-[3rem_1fr] gap-4 p-6 sm:grid-cols-[4.5rem_1fr] sm:gap-6 sm:p-7">
+                  <span className="font-[var(--v2-font-editorial)] text-4xl text-[var(--v2-antique-gold)] sm:text-5xl">0{index + 1}</span>
+                  <div>
+                    <span className="v2-eyebrow">{partner.roleLabel}</span>
+                    <h3 className="v2-display mt-2 text-2xl text-[var(--v2-forest-deep)] sm:text-3xl">{partner.fullName.split(" — ")[0]}</h3>
+                    <ReadMore label="Read partner profile">
+                      <p className="pt-3 text-xs leading-relaxed text-[var(--v2-text-body)]">{partner.biography}</p>
+                    </ReadMore>
+                    <p className="mt-3 inline-flex rounded-full border border-[var(--v2-antique-gold)]/45 px-3 py-1 text-[10px] uppercase tracking-[0.12em] text-[var(--v2-warm-grey)]">{partner.verificationStatus}</p>
+                    <Link href={`/doctors#${partner.slug}`} className="group mt-4 flex w-fit items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--v2-forest-deep)] transition-colors duration-[var(--v2-motion-fast)] hover:text-[var(--v2-emerald)]">
+                      View profile <ArrowRight className="h-3.5 w-3.5 transition-transform duration-[var(--v2-motion-fast)] group-hover:translate-x-0.5" />
+                    </Link>
+                  </div>
+                </article>
+              </StaggerItem>
             ))}
-          </div>
+          </Stagger>
         </div>
       </section>
 
-      <FinalCTASection />
+      <FinalCTA from="sage" title="Start with a thoughtful conversation." />
     </>
   );
 }
-

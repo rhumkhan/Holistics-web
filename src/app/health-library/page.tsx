@@ -1,9 +1,13 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { BookOpenCheck } from "lucide-react";
-import { PageHeaderBanner } from "@/components/sections/PageHeaderBanner";
-import { FinalCTASection } from "@/components/sections/FinalCTASection";
+import { featuredHomeArticles } from "@/data/articles";
+import { siteImages } from "@/config/site-images";
+import { PageHero } from "@/v2/components/layout/PageHero";
+import { FinalCTA } from "@/v2/components/layout/FinalCTA";
+import { OrganicDivider } from "@/v2/components/graphics/OrganicDivider";
 import { HealthLibraryClient } from "@/components/sections/HealthLibraryClient";
+import { Reveal } from "@/v2/motion/Reveal";
 
 export const metadata: Metadata = {
   title: "Health Library",
@@ -14,34 +18,36 @@ export const metadata: Metadata = {
 export default function HealthLibraryPage() {
   return (
     <>
-      <PageHeaderBanner
+      <PageHero
+        image={featuredHomeArticles[0]?.image ?? siteImages.hero.secondary}
         eyebrow="Wellness Education"
         title="The Holistic"
-        italicWord="Health Library."
+        accent="Health Library."
         description="Accessible educational guides across digestive rhythm, pain and mobility awareness, restorative sleep, and mindful nutrition."
         breadcrumbs={[{ label: "Health Library" }]}
       />
 
       {/* Strict Educational Disclaimer */}
-      <section className="border-b border-gold/25 bg-cream/[0.72] py-5">
-        <div className="mx-auto flex max-w-7xl items-start gap-3 px-5 text-xs leading-relaxed text-charcoal/85 sm:items-center sm:px-8 lg:px-10">
-          <BookOpenCheck className="mt-0.5 h-4 w-4 shrink-0 text-botanical sm:mt-0" />
+      <section className="bg-[var(--v2-ivory)] py-6">
+        <Reveal className="v2-shell-width flex items-start gap-3 text-xs leading-relaxed text-[var(--v2-text-body)] sm:items-center">
+          <BookOpenCheck className="mt-0.5 h-4 w-4 shrink-0 text-[var(--v2-emerald)] sm:mt-0" />
           <p>
-            <strong className="font-semibold text-forest">
+            <strong className="font-semibold text-[var(--v2-forest-deep)]">
               Educational Resource Notice:
             </strong>{" "}
             Articles in this library provide general wellness education only.
             They do not constitute medical diagnosis, prescriptions, dosages,
             or guarantees of cure for any condition.
           </p>
-        </div>
+        </Reveal>
       </section>
 
-      <section className="bg-ivory/[0.76] py-16 sm:py-20 lg:py-24">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+      <OrganicDivider from="ivory" tone="sage" />
+      <section className="v2-section v2-tint-band">
+        <div className="v2-shell-width">
           <Suspense
             fallback={
-              <div className="rounded-3xl border border-gold/25 bg-clean-white p-10 text-center text-sm text-warm-grey">
+              <div className="v2-card p-10 text-center text-sm text-[var(--v2-warm-grey)]">
                 Loading Health Library guides...
               </div>
             }
@@ -51,8 +57,7 @@ export default function HealthLibraryPage() {
         </div>
       </section>
 
-      <FinalCTASection />
+      <FinalCTA from="sage" title="Explore supportive lifestyle care." />
     </>
   );
 }
-

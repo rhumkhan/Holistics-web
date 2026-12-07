@@ -1,123 +1,135 @@
 import type { Metadata } from "next";
-import { CheckCircle2, Info } from "lucide-react";
+import { ArrowDownRight, Check } from "lucide-react";
 import { equipmentData } from "@/data/equipment";
+import { siteImages } from "@/config/site-images";
 import { whatsappMessages } from "@/config/whatsapp";
-import { PageHeaderBanner } from "@/components/sections/PageHeaderBanner";
-import { FinalCTASection } from "@/components/sections/FinalCTASection";
+import { PageHero } from "@/v2/components/layout/PageHero";
+import { FinalCTA } from "@/v2/components/layout/FinalCTA";
+import { OrganicDivider } from "@/v2/components/graphics/OrganicDivider";
+import { SectionHeading } from "@/v2/components/ui/SectionHeading";
+import { WhatsAppButton } from "@/v2/components/ui/Pill";
 import { SiteImage } from "@/components/images/SiteImage";
-import { WhatsAppButton } from "@/components/buttons/WhatsAppButton";
-import { ClipImageReveal } from "@/components/animations/ClipImageReveal";
-import { FadeUp } from "@/components/animations/RevealText";
+import { ReadMore } from "@/components/sections/ReadMore";
+import { Reveal } from "@/v2/motion/Reveal";
+import { V2_STAGGER } from "@/v2/motion/tokens";
 
 export const metadata: Metadata = {
   title: "Equipment & Facilities",
   description:
-    "Explore Holistic Health Curative's wellness suites and therapy equipment references — Jade Stone Massage Bed, Massage Chair, Facial RF Probe, and more.",
+    "Explore wellness and therapy equipment referenced by Holistic Health Curative in Abbottabad, with availability confirmed directly by the clinic.",
 };
 
 export default function EquipmentPage() {
   return (
     <>
-      <PageHeaderBanner
-        eyebrow="Sanctuary Facilities"
-        title="Clinic equipment &"
-        italicWord="restorative suites."
-        description="A curated showcase of wellness and therapy equipment referenced in Holistic Health Curative documentation."
+      <PageHero
+        image={equipmentData[0]?.image ?? siteImages.hero.secondary}
+        eyebrow="The treatment spaces"
+        title="Tools for a more"
+        accent="restful visit."
+        description="A closer look at the equipment referenced by our clinic. Ask us to confirm current availability before your visit."
         breadcrumbs={[{ label: "Equipment & Facilities" }]}
       />
 
-      {/* Transparent Equipment Verification Banner */}
-      <section className="border-b border-gold/25 bg-cream/[0.72] py-5">
-        <div className="mx-auto flex max-w-7xl items-start gap-3 px-5 text-xs leading-relaxed text-charcoal/85 sm:items-center sm:px-8 lg:px-10">
-          <Info className="mt-0.5 h-4 w-4 shrink-0 text-botanical sm:mt-0" />
-          <p>
-            <strong className="font-semibold text-forest">
-              Availability Verification:
-            </strong>{" "}
-            Items listed below reflect equipment documented in supplied clinic
-            materials. Exact availability, operational status, and practitioner
-            suitability should be confirmed directly via WhatsApp prior to your
-            visit.
+      <section className="bg-[var(--v2-ivory)] py-6">
+        <Reveal className="v2-shell-width flex items-center gap-4">
+          <span className="h-px w-9 shrink-0 bg-[var(--v2-antique-gold)]" />
+          <p className="text-xs leading-relaxed text-[var(--v2-text-body)]">
+            Equipment shown is matched to clinic reference materials. Availability and suitability are confirmed directly with the clinic.
           </p>
-        </div>
+        </Reveal>
       </section>
 
-      <section className="bg-ivory/[0.76] py-16 sm:py-20 lg:py-24">
-        <div className="mx-auto max-w-7xl space-y-16 px-5 sm:px-8 lg:space-y-20 lg:px-10">
-          {equipmentData.map((item, idx) => {
-            const reverse = idx % 2 === 1;
-            return (
-              <article
-                key={item.slug}
-                id={item.slug}
-                className="scroll-mt-28 rounded-[2rem] border border-gold/25 bg-clean-white p-6 shadow-[0_20px_50px_-24px_rgba(23,55,4,0.14)] sm:p-10"
-              >
-                <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
-                  <div className={`lg:col-span-6 ${reverse ? "lg:order-2" : ""}`}>
-                    <ClipImageReveal className="rounded-2xl border border-gold/25">
+      <OrganicDivider from="ivory" tone="sage" />
+      <section className="v2-section v2-tint-band">
+        <div className="v2-shell-width">
+          <Reveal className="mb-12 flex items-end justify-between gap-6 border-b border-[var(--v2-forest)]/15 pb-5 sm:mb-16">
+            <SectionHeading eyebrow="Clinic reference" title="Considered care," accent="grounded in place." />
+            <span className="v2-display hidden text-3xl text-[var(--v2-antique-gold)] sm:block">
+              {String(equipmentData.length).padStart(2, "0")}
+            </span>
+          </Reveal>
+
+          <div className="space-y-16 sm:space-y-24">
+            {equipmentData.map((item, index) => {
+              const reverse = index % 2 === 1;
+              const summaryWords = item.summary.trim().split(/\s+/);
+              const summaryPreview = summaryWords.slice(0, 12).join(" ");
+              const summaryContinuation = summaryWords.slice(12).join(" ");
+              return (
+                <article
+                  id={item.slug}
+                  key={item.slug}
+                  className="grid scroll-mt-28 items-center gap-7 lg:grid-cols-12 lg:gap-12"
+                >
+                  <Reveal className={`relative lg:col-span-7 ${reverse ? "lg:order-2" : ""}`}>
+                    <div className="group relative overflow-hidden rounded-[var(--v2-radius-image)] bg-[var(--v2-sage-light)]">
                       <SiteImage
                         src={item.image}
                         alt={item.imageAlt}
                         aspect="landscape"
-                        sizes="(max-width: 1024px) 100vw, 48vw"
+                        hoverZoom
+                        sizes="(max-width: 1024px) 100vw, 60vw"
                       />
-                    </ClipImageReveal>
-                  </div>
+                      <span className="absolute left-4 top-4 rounded-full bg-[var(--v2-ivory)]/92 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--v2-forest)] backdrop-blur-sm sm:left-6 sm:top-6">
+                        {item.category}
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className="v2-display absolute bottom-3 right-4 text-5xl text-[var(--v2-ivory)] drop-shadow sm:bottom-5 sm:right-7 sm:text-7xl"
+                      >
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                    </div>
+                  </Reveal>
 
-                  <div className={`lg:col-span-6 ${reverse ? "lg:order-1" : ""}`}>
-                    <FadeUp>
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="eyebrow-label text-botanical">
-                          {item.category}
-                        </span>
-                        <span className="font-editorial text-lg text-warm-grey">
-                          0{idx + 1}
-                        </span>
+                  <Reveal delay={V2_STAGGER} className={`lg:col-span-5 ${reverse ? "lg:order-1" : ""}`}>
+                    <p className="v2-eyebrow">{item.availabilityNote}</p>
+                    <h3 className="v2-display mt-3 text-3xl leading-[1.02] text-[var(--v2-forest-deep)] sm:text-4xl">
+                      {item.name}
+                    </h3>
+                    <p className="mt-4 text-sm leading-7 text-[var(--v2-text-body)]">
+                      {summaryPreview}
+                      {summaryContinuation && "…"}
+                    </p>
+                    <ReadMore label="Details and highlights">
+                      <div className="pt-4">
+                        {summaryContinuation && (
+                          <p className="mb-4 text-sm leading-7 text-[var(--v2-text-body)]">{summaryContinuation}</p>
+                        )}
+                        <p className="text-sm leading-7 text-[var(--v2-text-body)]">{item.description}</p>
+                        <ul className="mt-4 space-y-2 border-y border-[var(--v2-forest)]/15 py-4">
+                          {item.highlights.map((highlight) => (
+                            <li key={highlight} className="flex gap-2.5 text-xs leading-relaxed text-[var(--v2-text-body)]">
+                              <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--v2-emerald)]" />
+                              {highlight}
+                            </li>
+                          ))}
+                        </ul>
                       </div>
-
-                      <h2 className="mt-3 font-editorial text-3xl font-medium text-forest sm:text-4xl">
-                        {item.name}
-                      </h2>
-
-                      <p className="mt-2 inline-block rounded-full border border-gold/30 bg-ivory px-3.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-warm-grey">
-                        {item.availabilityNote}
-                      </p>
-
-                      <p className="mt-5 text-base leading-relaxed text-charcoal/85">
-                        {item.description}
-                      </p>
-
-                      <ul className="mt-5 space-y-2.5">
-                        {item.highlights.map((hl) => (
-                          <li
-                            key={hl}
-                            className="flex items-start gap-2.5 text-sm text-charcoal/80"
-                          >
-                            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-botanical" />
-                            <span>{hl}</span>
-                          </li>
-                        ))}
-                      </ul>
-
-                      <div className="mt-7 border-t border-cream pt-6">
-                        <WhatsAppButton
-                          message={whatsappMessages.equipment(item.name)}
-                          label="Confirm Availability on WhatsApp"
-                          variant="outline"
-                          size="sm"
-                        />
-                      </div>
-                    </FadeUp>
-                  </div>
-                </div>
-              </article>
-            );
-          })}
+                    </ReadMore>
+                    <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+                      <WhatsAppButton
+                        message={whatsappMessages.equipment(item.name)}
+                        label="Check availability"
+                        tone="outline"
+                      />
+                      <a
+                        href="#page-content"
+                        className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--v2-warm-grey)] transition-colors duration-[var(--v2-motion-fast)] hover:text-[var(--v2-forest-deep)]"
+                      >
+                        Back to top <ArrowDownRight className="h-3 w-3" />
+                      </a>
+                    </div>
+                  </Reveal>
+                </article>
+              );
+            })}
+          </div>
         </div>
       </section>
 
-      <FinalCTASection />
+      <FinalCTA from="sage" title="Questions about clinic equipment?" />
     </>
   );
 }
-

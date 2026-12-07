@@ -7,6 +7,7 @@ export const siteImages = {
   clinic: {
     reception: "/images/clinic/reception.jpg",
     interior: "/images/clinic/interior.jpg",
+    entry: "/images/clinic/clinic-entry.jpeg",
   },
   doctors: {
     partnerOne: "/images/doctors/partner-one.jpg",

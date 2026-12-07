@@ -3,13 +3,13 @@ import { Cormorant_Garamond, DM_Sans } from "next/font/google";
 import "./globals.css";
 import { siteConfig } from "@/config/site-config";
 import { siteImages } from "@/config/site-images";
+import "@/v2/styles/tokens.css";
+import "@/v2/styles/foundation.css";
 import { MotionProvider } from "@/components/animations/MotionProvider";
 import { Preloader } from "@/components/animations/Preloader";
 import { ScrollProgressBar } from "@/components/animations/ScrollProgressBar";
-import { GlobalBackground } from "@/components/layout/GlobalBackground";
-import { Navbar } from "@/components/navigation/Navbar";
-import { Footer } from "@/components/footer/Footer";
-import { FloatingWhatsApp } from "@/components/buttons/FloatingWhatsApp";
+import { BrandLogo, Navbar } from "@/v2/components/layout/Navbar";
+import { SiteShell } from "@/v2/components/layout/SiteShell";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -104,15 +104,16 @@ export default function RootLayout({
       lang="en"
       className={`${cormorant.variable} ${dmSans.variable} scroll-smooth antialiased`}
     >
-      <body className="relative flex min-h-screen flex-col bg-transparent font-sans text-charcoal selection:bg-botanical selection:text-clean-white">
-        <GlobalBackground />
+      <body className="relative isolate min-h-screen bg-transparent font-sans antialiased selection:bg-botanical selection:text-clean-white">
+        <noscript>
+          <style>{`.v2-motion-reveal,.v2-motion-stagger-item,.will-change-transform,.v2-page-transition,.v2-announcement{opacity:1!important;transform:none!important;clip-path:none!important}.v2-route-wipe{display:none!important}`}</style>
+        </noscript>
+        <BrandLogo />
         <MotionProvider>
           <ScrollProgressBar />
-          <Preloader />
+          <SiteShell>{children}</SiteShell>
           <Navbar />
-          <main className="relative z-10 flex-1">{children}</main>
-          <Footer />
-          <FloatingWhatsApp />
+          <Preloader />
         </MotionProvider>
         <script
           type="application/ld+json"

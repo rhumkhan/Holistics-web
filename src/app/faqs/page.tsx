@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { HelpCircle } from "lucide-react";
+import { siteImages } from "@/config/site-images";
 import { whatsappMessages } from "@/config/whatsapp";
-import { PageHeaderBanner } from "@/components/sections/PageHeaderBanner";
-import { FinalCTASection } from "@/components/sections/FinalCTASection";
+import { PageHero } from "@/v2/components/layout/PageHero";
+import { FinalCTA } from "@/v2/components/layout/FinalCTA";
+import { WhatsAppButton } from "@/v2/components/ui/Pill";
 import { FaqsAccordionClient } from "@/components/sections/FaqsAccordionClient";
-import { WhatsAppButton } from "@/components/buttons/WhatsAppButton";
+import { Reveal } from "@/v2/motion/Reveal";
 
 export const metadata: Metadata = {
   title: "FAQs",
@@ -15,29 +17,30 @@ export const metadata: Metadata = {
 export default function FaqsPage() {
   return (
     <>
-      <PageHeaderBanner
+      <PageHero
+        image={siteImages.clinic.interior}
         eyebrow="Frequently Asked Questions"
         title="Answers with"
-        italicWord="clarity & honesty."
+        accent="clarity & honesty."
         description="Explore common questions about Holistic Health Curative, WhatsApp appointment coordination, active services, and clinic facilities."
         breadcrumbs={[{ label: "FAQs" }]}
       />
 
-      <section className="bg-ivory/[0.76] py-16 sm:py-20 lg:py-24">
-        <div className="mx-auto max-w-5xl px-5 sm:px-8 lg:px-10">
+      <section className="v2-section">
+        <div className="v2-shell-width">
           <FaqsAccordionClient />
 
           {/* Direct Question Fallback Box */}
-          <div className="mt-14 flex flex-col items-start justify-between gap-6 rounded-3xl border border-gold/30 bg-clean-white p-7 sm:flex-row sm:items-center sm:p-9">
+          <Reveal className="v2-card mt-14 flex flex-col items-start justify-between gap-6 p-7 sm:flex-row sm:items-center sm:p-9">
             <div className="flex items-start gap-4">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-gold/40 bg-ivory text-botanical">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[var(--v2-antique-gold)]/45 bg-[var(--v2-ivory)] text-[var(--v2-emerald)]">
                 <HelpCircle className="h-5 w-5" />
               </div>
               <div>
-                <h2 className="font-editorial text-2xl font-medium text-forest">
+                <h2 className="v2-display text-2xl text-[var(--v2-forest-deep)]">
                   Have a specific clinic question?
                 </h2>
-                <p className="mt-1 text-sm text-charcoal/80">
+                <p className="mt-1 text-sm text-[var(--v2-text-body)]">
                   We avoid publishing unverified clinical answers online. Message
                   our clinic desk directly on WhatsApp for personal assistance.
                 </p>
@@ -47,16 +50,13 @@ export default function FaqsPage() {
             <WhatsAppButton
               message={whatsappMessages.general}
               label="Ask on WhatsApp"
-              variant="primary"
-              size="md"
               className="shrink-0"
             />
-          </div>
+          </Reveal>
         </div>
       </section>
 
-      <FinalCTASection />
+      <FinalCTA from="ivory" />
     </>
   );
 }
-

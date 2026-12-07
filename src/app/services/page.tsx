@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
 import { Info } from "lucide-react";
-import { PageHeaderBanner } from "@/components/sections/PageHeaderBanner";
-import { FinalCTASection } from "@/components/sections/FinalCTASection";
+import { siteImages } from "@/config/site-images";
+import { PageHero } from "@/v2/components/layout/PageHero";
+import { FinalCTA } from "@/v2/components/layout/FinalCTA";
+import { OrganicDivider } from "@/v2/components/graphics/OrganicDivider";
 import { ServicesCatalogClient } from "@/components/sections/ServicesCatalogClient";
+import { ReadMore } from "@/components/sections/ReadMore";
+import { Reveal } from "@/v2/motion/Reveal";
 
 export const metadata: Metadata = {
   title: "Services & Disciplines",
@@ -13,38 +17,41 @@ export const metadata: Metadata = {
 export default function ServicesPage() {
   return (
     <>
-      <PageHeaderBanner
+      <PageHero
+        image={siteImages.services.homeopathy}
         eyebrow="Wellness Disciplines"
         title="Thoughtful therapies,"
-        italicWord="naturally integrated."
+        accent="naturally integrated."
         description="Explore our core pillars alongside complementary modalities mentioned in Holistic Health Curative reference materials."
         breadcrumbs={[{ label: "Services" }]}
       />
 
       {/* Active Availability Notice */}
-      <section className="border-b border-gold/25 bg-cream/[0.72] py-5">
-        <div className="mx-auto flex max-w-7xl items-start gap-3 px-5 text-xs leading-relaxed text-charcoal/85 sm:items-center sm:px-8 lg:px-10">
-          <Info className="mt-0.5 h-4 w-4 shrink-0 text-botanical sm:mt-0" />
-          <p>
-            <strong className="font-semibold text-forest">
-              Service Confirmation Notice:
-            </strong>{" "}
-            Disciplines below reflect both core clinic pillars and therapies
-            referenced in supplied clinic materials. Active scheduling and
-            practitioner availability should always be confirmed directly via
-            WhatsApp.
-          </p>
-        </div>
+      <section className="bg-[var(--v2-ivory)] py-6">
+        <Reveal className="v2-shell-width flex items-start gap-3 text-xs leading-relaxed text-[var(--v2-text-body)] sm:items-center">
+          <Info className="mt-0.5 h-4 w-4 shrink-0 text-[var(--v2-emerald)] sm:mt-0" />
+          <div>
+            <p>
+              <strong className="font-semibold text-[var(--v2-forest-deep)]">Service Confirmation Notice:</strong>{" "}
+              Core pillars and referenced therapies are listed; confirm scheduling and practitioner availability with the clinic via WhatsApp.
+            </p>
+            <ReadMore label="Read the full confirmation note">
+              <p className="pt-3">
+                Disciplines below reflect both core clinic pillars and therapies referenced in supplied clinic materials. Active scheduling and practitioner availability should always be confirmed directly via WhatsApp.
+              </p>
+            </ReadMore>
+          </div>
+        </Reveal>
       </section>
 
-      <section className="bg-ivory/[0.76] py-16 sm:py-20 lg:py-24">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+      <OrganicDivider from="ivory" tone="sage" />
+      <section className="v2-section v2-tint-band">
+        <div className="v2-shell-width">
           <ServicesCatalogClient />
         </div>
       </section>
 
-      <FinalCTASection />
+      <FinalCTA from="sage" title="Unsure where to begin?" />
     </>
   );
 }
-

@@ -2,7 +2,6 @@ import Link from "next/link";
 import { ArrowUpRight, Clock } from "lucide-react";
 import type { HealthArticle } from "@/data/articles";
 import { SiteImage } from "@/components/images/SiteImage";
-import { ClipImageReveal } from "@/components/animations/ClipImageReveal";
 import { FadeUp } from "@/components/animations/RevealText";
 import { cn } from "@/lib/utils";
 
@@ -13,67 +12,42 @@ interface ArticleCardProps {
   className?: string;
 }
 
-export function ArticleCard({
-  article,
-  index = 0,
-  compact = false,
-  className,
-}: ArticleCardProps) {
+export function ArticleCard({ article, index = 0, compact = false, className }: ArticleCardProps) {
   return (
-    <FadeUp
-      delay={Math.min((index % 3) * 0.06, 0.16)}
-      className={cn("h-full", className)}
-    >
-      <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-gold/20 bg-clean-white transition-all duration-500 hover:border-gold/55 hover:shadow-[0_22px_48px_-18px_rgba(23,55,4,0.16)]">
-        <Link
-          href={`/health-library/${article.slug}`}
-          className="block overflow-hidden"
-        >
-          <ClipImageReveal delay={Math.min((index % 3) * 0.05, 0.15)}>
-            <SiteImage
-              src={article.image}
-              alt={article.imageAlt}
-              aspect="landscape"
-              hoverZoom
-              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-            />
-          </ClipImageReveal>
+    <FadeUp delay={Math.min((index % 3) * 0.055, 0.15)} className={cn("h-full", className)}>
+      <article className="group relative isolate flex min-h-[24rem] h-full flex-col overflow-hidden bg-forest-deep text-ivory sm:min-h-[28rem]">
+        <Link href={`/health-library/${article.slug}`} aria-label={`Read ${article.title}`} className="absolute inset-0 z-0">
+          <SiteImage
+            src={article.image}
+            alt={article.imageAlt}
+            aspect="auto"
+            hoverZoom
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            className="absolute inset-0 h-full w-full"
+          />
+          <span className="photo-card-overlay absolute inset-0" />
         </Link>
 
-        <div className="flex flex-1 flex-col justify-between p-6">
-          <div>
-            <div className="flex items-center justify-between gap-3 text-[11px] uppercase tracking-[0.16em]">
-              <span className="font-semibold text-botanical">
-                {article.category}
-              </span>
-              <span className="inline-flex items-center gap-1 text-warm-grey">
-                <Clock className="h-3 w-3" />
-                {article.readTime}
-              </span>
-            </div>
+        <div className="pointer-events-none relative z-10 flex items-center justify-between p-5 sm:p-6">
+          <span className="rounded-full border border-ivory/40 bg-forest/30 px-3 py-1.5 text-[9px] font-medium uppercase tracking-[0.16em] text-ivory backdrop-blur-md">
+            {article.category}
+          </span>
+          <span className="inline-flex items-center gap-1.5 text-[9px] uppercase tracking-[0.14em] text-ivory/85">
+            <Clock className="h-3 w-3" />{article.readTime}
+          </span>
+        </div>
 
-            <h3 className="mt-3 font-editorial text-2xl font-medium leading-snug text-forest transition-colors group-hover:text-botanical">
-              <Link href={`/health-library/${article.slug}`}>
-                {article.title}
-              </Link>
-            </h3>
-
-            {!compact && (
-              <p className="mt-2.5 text-sm leading-relaxed text-charcoal/75">
-                {article.excerpt}
-              </p>
-            )}
-          </div>
-
-          <div className="mt-5 border-t border-cream pt-4">
-            <Link
-              href={`/health-library/${article.slug}`}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-forest transition-colors hover:text-botanical"
-            >
-              <span>Read Guide</span>
-              <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </Link>
-          </div>
+        <div className="relative z-10 mt-auto p-5 sm:p-6">
+          <h3 className={cn("max-w-[21ch] font-editorial font-medium leading-[1.02] text-ivory transition-transform duration-[var(--motion-base)] group-hover:-translate-y-1", compact ? "text-2xl sm:text-3xl" : "text-3xl sm:text-4xl")}>
+            <Link href={`/health-library/${article.slug}`}>{article.title}</Link>
+          </h3>
+          {!compact && <p className="mt-3 line-clamp-2 max-w-xl text-xs leading-relaxed text-ivory/80 sm:text-sm">{article.excerpt}</p>}
+          <Link
+            href={`/health-library/${article.slug}`}
+            className="group/link mt-4 inline-flex items-center gap-2 border-t border-ivory/30 pt-3 text-[10px] font-semibold uppercase tracking-[0.15em] text-ivory transition-colors hover:text-gold-light"
+          >
+            Read guide <ArrowUpRight className="h-4 w-4 transition-transform duration-[var(--motion-fast)] group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
+          </Link>
         </div>
       </article>
     </FadeUp>

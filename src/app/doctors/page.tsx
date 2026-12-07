@@ -1,200 +1,144 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Award, BookOpenCheck, Briefcase, GraduationCap, ShieldAlert } from "lucide-react";
+import { ArrowUpRight, ShieldCheck } from "lucide-react";
 import { practitioners } from "@/data/doctors";
 import { servicesData } from "@/data/services";
 import { whatsappMessages } from "@/config/whatsapp";
-import { PageHeaderBanner } from "@/components/sections/PageHeaderBanner";
-import { FinalCTASection } from "@/components/sections/FinalCTASection";
+import { siteImages } from "@/config/site-images";
+import { PageHero } from "@/v2/components/layout/PageHero";
+import { FinalCTA } from "@/v2/components/layout/FinalCTA";
+import { OrganicDivider } from "@/v2/components/graphics/OrganicDivider";
+import { WhatsAppButton } from "@/v2/components/ui/Pill";
 import { SiteImage } from "@/components/images/SiteImage";
-import { WhatsAppButton } from "@/components/buttons/WhatsAppButton";
-import { FadeUp } from "@/components/animations/RevealText";
-import { ClipImageReveal } from "@/components/animations/ClipImageReveal";
+import { ReadMore } from "@/components/sections/ReadMore";
+import { Reveal } from "@/v2/motion/Reveal";
+import { V2_STAGGER } from "@/v2/motion/tokens";
 
 export const metadata: Metadata = {
   title: "Our Doctors & Practitioners",
   description:
-    "Meet the two co-founding partners leading Holistic Health Curative in Abbottabad. Profiles formatted transparently pending confirmed partner credentials.",
+    "Meet the co-founding partners leading Holistic Health Curative in Abbottabad. Practitioner profiles are presented transparently pending confirmed partner credentials.",
 };
 
 export default function DoctorsPage() {
   return (
     <>
-      <PageHeaderBanner
-        eyebrow="Practitioners & Stewardship"
-        title="Our clinic"
-        italicWord="partners."
-        description="Both co-founding partners receive equal editorial presence here. Neutral studio portrait frames and credential slots await direct client verification so every published fact remains 100% authentic."
+      <PageHero
+        image={siteImages.clinic.interior}
+        eyebrow="Practitioners & stewardship"
+        title="Care begins with"
+        accent="listening."
+        description="Meet the partners behind our whole-person approach. Verified details are shared only when confirmed by the clinic."
         breadcrumbs={[{ label: "Our Doctors" }]}
       />
 
-      {/* Transparent Accuracy Banner */}
-      <section className="border-b border-gold/25 bg-cream/[0.72] py-5">
-        <div className="mx-auto flex max-w-7xl items-start gap-3 px-5 text-xs leading-relaxed text-charcoal/85 sm:items-center sm:px-8 lg:px-10">
-          <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-botanical sm:mt-0" />
+      <section className="bg-[var(--v2-ivory)] py-6">
+        <Reveal className="v2-shell-width flex items-start gap-3 text-xs leading-relaxed text-[var(--v2-text-body)] sm:items-center">
+          <ShieldCheck aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-[var(--v2-emerald)] sm:mt-0" />
           <p>
-            <strong className="font-semibold text-forest">
-              Verification Standard:
-            </strong>{" "}
-            Holistic Health Curative never fabricates academic degrees, medical
-            registrations, awards, or portrait identities. Each field below is
-            structured cleanly for direct client confirmation.
+            Professional names, registrations and credentials are awaiting direct clinic confirmation.
           </p>
-        </div>
+        </Reveal>
       </section>
 
-      {/* Equal Two-Partner Editorial Profiles */}
-      <section className="bg-ivory/[0.76] py-20 sm:py-24 lg:py-28">
-        <div className="mx-auto max-w-7xl space-y-20 px-5 sm:px-8 lg:space-y-24 lg:px-10">
-          {practitioners.map((partner, idx) => {
-            const partnerServices = servicesData.filter((srv) =>
-              partner.servicesProvided.includes(srv.slug)
-            );
-            const reverseLayout = idx % 2 === 1;
-
+      <OrganicDivider from="ivory" tone="sage" />
+      <section className="v2-section v2-tint-band">
+        <div className="v2-shell-width space-y-20 lg:space-y-28">
+          {practitioners.map((partner, index) => {
+            const related = servicesData.filter((service) => partner.servicesProvided.includes(service.slug));
+            const reverse = index % 2 === 1;
             return (
               <article
-                key={partner.id}
                 id={partner.slug}
-                className="scroll-mt-28 rounded-[2rem] border border-gold/25 bg-clean-white p-6 shadow-[0_24px_60px_-22px_rgba(23,55,4,0.14)] sm:p-10 lg:p-12"
+                key={partner.id}
+                className="grid scroll-mt-28 items-center gap-8 lg:grid-cols-12 lg:gap-14"
               >
-                <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-14">
-                  {/* Large Editorial Portrait Frame */}
-                  <div
-                    className={`lg:col-span-5 ${
-                      reverseLayout ? "lg:order-2" : ""
-                    }`}
-                  >
-                    <ClipImageReveal className="relative rounded-2xl border border-gold/30">
-                      <SiteImage
-                        src={partner.image}
-                        alt={partner.imageAlt}
-                        aspect="portrait"
-                        sizes="(max-width: 1024px) 100vw, 40vw"
-                      />
-                    </ClipImageReveal>
-                    <div className="mt-4 flex items-center justify-between rounded-xl border border-gold/25 bg-ivory px-4 py-3 text-xs text-warm-grey">
-                      <span>Neutral Temporary Portrait Frame</span>
-                      <span className="font-medium text-botanical">
-                        {partner.roleLabel}
+                <Reveal className={`relative lg:col-span-5 ${reverse ? "lg:order-2" : ""}`}>
+                  <div className="relative min-h-[23rem] overflow-hidden rounded-[var(--v2-radius-image)] bg-[var(--v2-sage-light)] shadow-[var(--v2-shadow-soft)] sm:min-h-[31rem]">
+                    <SiteImage
+                      src={partner.image}
+                      alt={partner.imageAlt}
+                      aspect="portrait"
+                      sizes="(max-width: 1024px) 100vw, 42vw"
+                      className="absolute inset-0 h-full w-full opacity-35 grayscale"
+                    />
+                    <div className="photo-card-overlay absolute inset-0" />
+                    <div className="absolute inset-x-6 bottom-6 flex items-end justify-between border-b border-[var(--v2-gold-62)] pb-4 text-[var(--v2-ivory)] sm:inset-x-9 sm:bottom-9">
+                      <div>
+                        <span className="v2-eyebrow text-[var(--v2-champagne)]">Founding partner</span>
+                        <p className="v2-display mt-2 text-3xl text-[var(--v2-ivory)]">0{index + 1}</p>
+                      </div>
+                      <span className="max-w-36 text-right text-[10px] uppercase leading-relaxed tracking-[0.14em] text-[var(--v2-ivory)]/80">
+                        Identity portrait<br />pending confirmation
                       </span>
                     </div>
                   </div>
+                  <span
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute -z-10 h-24 w-24 rounded-2xl border border-[var(--v2-antique-gold)]/55 ${reverse ? "-left-3 -top-3" : "-bottom-3 -right-3"}`}
+                  />
+                </Reveal>
 
-                  {/* Detailed Structured Profile */}
-                  <div
-                    className={`lg:col-span-7 ${
-                      reverseLayout ? "lg:order-1" : ""
-                    }`}
-                  >
-                    <FadeUp>
-                      <div className="flex flex-wrap items-center gap-3">
-                        <span className="eyebrow-label text-botanical">
-                          {partner.roleLabel}
-                        </span>
-                        <span className="rounded-full border border-gold/30 bg-ivory px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-warm-grey">
-                          {partner.verificationStatus}
-                        </span>
-                      </div>
-
-                      <h2 className="mt-3 font-editorial text-3xl font-medium leading-tight text-forest sm:text-4xl lg:text-[2.75rem]">
-                        {partner.fullName}
-                      </h2>
-                      <p className="mt-1.5 text-sm font-medium text-warm-grey">
-                        {partner.confirmedTitle}
-                      </p>
-
-                      <blockquote className="mt-6 border-l-2 border-gold pl-5 font-editorial text-2xl italic leading-relaxed text-forest/90">
-                        &ldquo;{partner.philosophyQuote}&rdquo;
-                      </blockquote>
-
-                      <p className="mt-5 text-base leading-relaxed text-charcoal/85">
-                        {partner.biography}
-                      </p>
-
-                      {/* Structured Credential Slots */}
-                      <div className="mt-8 grid gap-4 sm:grid-cols-2">
-                        <div className="rounded-2xl border border-cream bg-ivory/60 p-4">
-                          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-forest">
-                            <BookOpenCheck className="h-4 w-4 text-botanical" />
-                            <span>Qualifications</span>
-                          </div>
-                          <p className="mt-2 text-xs leading-relaxed text-charcoal/75">
-                            {partner.qualifications}
-                          </p>
+                <Reveal delay={V2_STAGGER} className={`lg:col-span-7 ${reverse ? "lg:order-1" : ""}`}>
+                  <p className="v2-eyebrow">{partner.roleLabel}</p>
+                  <h2 className="v2-display mt-3 max-w-[16ch] text-4xl leading-[0.95] text-[var(--v2-forest-deep)] sm:text-5xl lg:text-6xl">
+                    {partner.fullName.split(" — ")[0]}
+                  </h2>
+                  <p className="mt-3 text-xs uppercase tracking-[0.12em] text-[var(--v2-warm-grey)]">
+                    {partner.verificationStatus}
+                  </p>
+                  <ReadMore label="Read profile details">
+                    <blockquote className="mt-5 max-w-2xl border-l-2 border-[var(--v2-antique-gold)] pl-5 font-[var(--v2-font-editorial)] text-2xl italic leading-snug text-[var(--v2-forest)] sm:text-3xl">
+                      “{partner.philosophyQuote}”
+                    </blockquote>
+                    <p className="mt-5 max-w-2xl text-sm leading-7 text-[var(--v2-text-body)]">
+                      {partner.biography}
+                    </p>
+                    <div className="mt-6 grid border-y border-[var(--v2-forest)]/15 sm:grid-cols-2 sm:divide-x sm:divide-[var(--v2-forest)]/15">
+                      {[
+                        ["Qualifications", partner.qualifications],
+                        ["Education", partner.education],
+                        ["Experience", partner.experience],
+                        ["Awards & memberships", partner.awards],
+                      ].map(([label, value]) => (
+                        <div
+                          key={label}
+                          className="border-b border-[var(--v2-forest)]/15 py-4 sm:px-4 sm:first:pl-0 sm:nth-2:border-b sm:nth-2:pl-4 sm:nth-3:border-b-0 sm:nth-4:border-b-0"
+                        >
+                          <p className="v2-eyebrow">{label}</p>
+                          <p className="mt-1.5 text-xs leading-relaxed text-[var(--v2-text-body)]">{value}</p>
                         </div>
+                      ))}
+                    </div>
+                  </ReadMore>
 
-                        <div className="rounded-2xl border border-cream bg-ivory/60 p-4">
-                          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-forest">
-                            <GraduationCap className="h-4 w-4 text-botanical" />
-                            <span>Education</span>
-                          </div>
-                          <p className="mt-2 text-xs leading-relaxed text-charcoal/75">
-                            {partner.education}
-                          </p>
-                        </div>
-
-                        <div className="rounded-2xl border border-cream bg-ivory/60 p-4">
-                          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-forest">
-                            <Briefcase className="h-4 w-4 text-botanical" />
-                            <span>Experience</span>
-                          </div>
-                          <p className="mt-2 text-xs leading-relaxed text-charcoal/75">
-                            {partner.experience}
-                          </p>
-                        </div>
-
-                        <div className="rounded-2xl border border-cream bg-ivory/60 p-4">
-                          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-forest">
-                            <Award className="h-4 w-4 text-botanical" />
-                            <span>Verified Awards</span>
-                          </div>
-                          <p className="mt-2 text-xs leading-relaxed text-charcoal/75">
-                            {partner.awards}
-                          </p>
-                        </div>
-                      </div>
-
-                      {/* Specializations & Services Personally Provided */}
-                      <div className="mt-8">
-                        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-forest">
-                          Areas of Focus &amp; Associated Services
-                        </p>
-                        <div className="mt-3 flex flex-wrap gap-2">
-                          {partnerServices.map((srv) => (
-                            <Link
-                              key={srv.slug}
-                              href={`/services/${srv.slug}`}
-                              className="rounded-full border border-gold/35 bg-ivory px-4 py-1.5 text-xs font-medium text-forest transition-colors hover:border-botanical hover:bg-botanical hover:text-clean-white"
-                            >
-                              {srv.name}
-                            </Link>
-                          ))}
-                        </div>
-                      </div>
-
-                      <div className="mt-8 border-t border-cream pt-6">
-                        <WhatsAppButton
-                          message={whatsappMessages.practitioner(
-                            partner.roleLabel
-                          )}
-                          label={`Enquire with ${partner.roleLabel}`}
-                          variant="primary"
-                          size="md"
-                          magnetic
-                        />
-                      </div>
-                    </FadeUp>
+                  <div className="mt-6 flex flex-wrap gap-x-5 gap-y-3">
+                    {related.map((service) => (
+                      <Link
+                        key={service.slug}
+                        href={`/services/${service.slug}`}
+                        className="group inline-flex items-center gap-1.5 border-b border-[var(--v2-forest)]/25 pb-1 text-xs text-[var(--v2-forest-deep)] transition-colors duration-[var(--v2-motion-fast)] hover:border-[var(--v2-antique-gold)] hover:text-[var(--v2-emerald)]"
+                      >
+                        {service.name}
+                        <ArrowUpRight className="h-3 w-3 transition-transform duration-[var(--v2-motion-fast)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                      </Link>
+                    ))}
                   </div>
-                </div>
+                  <div className="mt-7">
+                    <WhatsAppButton
+                      message={whatsappMessages.practitioner(partner.roleLabel)}
+                      label={`Enquire with ${partner.roleLabel}`}
+                      tone="outline"
+                    />
+                  </div>
+                </Reveal>
               </article>
             );
           })}
         </div>
       </section>
 
-      <FinalCTASection />
+      <FinalCTA from="sage" title="Connect with our practitioners." />
     </>
   );
 }
-

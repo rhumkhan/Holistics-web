@@ -1,9 +1,8 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { clipRevealVariant, viewportReveal } from "@/lib/animations";
-import { useScrollDirection } from "@/hooks/useScrollDirection";
 import { cn } from "@/lib/utils";
 
 interface ClipImageRevealProps {
@@ -17,15 +16,18 @@ export function ClipImageReveal({
   delay = 0,
   className,
 }: ClipImageRevealProps) {
-  const direction = useScrollDirection();
+  const shouldReduceMotion = useReducedMotion();
+  const variants = shouldReduceMotion
+    ? { hidden: { opacity: 1, clipPath: "inset(0% 0% 0% 0%)" }, visible: { opacity: 1, clipPath: "inset(0% 0% 0% 0%)" } }
+    : clipRevealVariant;
 
   return (
     <motion.div
-      variants={clipRevealVariant}
-      initial="hidden"
+      variants={variants}
+      initial={shouldReduceMotion ? false : "hidden"}
       whileInView="visible"
       viewport={viewportReveal}
-      custom={{ delay, direction }}
+      custom={{ delay }}
       className={cn("overflow-hidden will-change-transform", className)}
     >
       {children}
