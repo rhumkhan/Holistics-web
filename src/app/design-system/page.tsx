@@ -34,8 +34,16 @@ const faqs = [
 
 export default function DesignSystemPage() {
   return <>
-    <PageHero image={siteImages.hero.main} eyebrow="HHC · V2 FOUNDATION" title="Design in quiet" accent="balance." description="A responsive component and motion preview for the new botanical identity." breadcrumbs={[{ label: "Home", href: "/" }, { label: "Design system" }]} />
-    <section className="v2-section relative overflow-hidden">
+    <PageHero
+      backgroundImage={siteImages.hero.main}
+      headline="Design in quiet"
+      accent="balance."
+      subtext="A responsive component and motion preview for the new botanical identity."
+      primaryCta={{ label: "Explore components", href: "#page-content" }}
+      secondaryCta={{ label: "Return home", href: "/" }}
+      stripText="Responsive components · Shared motion"
+    />
+    <section id="page-content" className="v2-section v2-content-start relative overflow-hidden">
       <LeafWatermark className="absolute -right-20 top-0 h-[34rem] w-[30rem] text-[var(--v2-emerald)] opacity-[.07]" />
       <div className="v2-shell-width relative">
         <SectionHeading eyebrow="Foundation" title="Warmth with" accent="clarity."><p>Warm ivory, botanical greens and restrained champagne gold. These tokens keep spacing, type, surfaces and motion consistent across every route.</p></SectionHeading>

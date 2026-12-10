@@ -14,8 +14,15 @@ import { V2_STAGGER } from "@/v2/motion/tokens";
 export function ArticleTemplate({ article }: { article: HealthArticle }) {
   const related = articlesData.filter((item) => article.relatedSlugs.includes(item.slug));
   return <>
-    <PageHero image={article.image} eyebrow={article.category} title={article.title} description={article.excerpt} breadcrumbs={[{ label: "Health Library", href: "/health-library" }, { label: article.title }]} />
-    <article className="v2-section"><div className="v2-shell-width mx-auto max-w-5xl">
+    <PageHero
+      backgroundImage={article.image}
+      headline={article.title}
+      subtext={article.excerpt}
+      primaryCta={{ label: "Read the guide", href: "#page-content" }}
+      secondaryCta={{ label: "All articles", href: "/health-library" }}
+      stripText={`${article.category} · ${article.readTime}`}
+    />
+    <article id="page-content" className="v2-section v2-content-start"><div className="v2-shell-width mx-auto max-w-5xl">
       <div className="mb-7 flex flex-wrap items-center justify-between gap-4"><Link href="/health-library" className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[.1em] text-[var(--v2-forest)]"><ArrowLeft className="h-4 w-4"/>Health Library</Link><div className="flex gap-4 text-[10px] uppercase tracking-[.1em] text-[var(--v2-warm-grey)]"><span className="inline-flex items-center gap-2"><BookOpen className="h-4 w-4 text-[var(--v2-emerald)]"/>{article.category}</span><span className="inline-flex items-center gap-2"><Clock className="h-4 w-4"/>{article.readTime}</span></div></div>
       <Reveal><PolaroidFrame src={article.image} alt={article.imageAlt} caption={article.category} tilt={1}/></Reveal>
       <aside className="mt-10 border-y border-[var(--v2-antique-gold)]/40 bg-[var(--v2-white)]/80 px-5 py-6 sm:px-8"><p className="v2-eyebrow">Key educational takeaways</p><ul className="mt-4 space-y-3">{article.keyTakeaways.map(point=><li key={point} className="flex items-start gap-3 text-sm leading-6"><CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-[var(--v2-emerald)]"/>{point}</li>)}</ul></aside>

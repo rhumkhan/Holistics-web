@@ -1,32 +1,35 @@
 import { siteImages } from "@/config/site-images";
 import { PageHero } from "@/v2/components/layout/PageHero";
+import type { PageHeroCta } from "@/v2/components/layout/PageHero";
 
-interface Crumb { label: string; href?: string }
 interface PageHeaderBannerProps {
-  eyebrow: string;
-  title: string;
-  italicWord?: string;
-  description: string;
-  breadcrumbs: Crumb[];
+  headline: string;
+  accent?: string;
+  subtext: string;
+  primaryCta: PageHeroCta;
+  secondaryCta: PageHeroCta;
+  stripText: string;
   backgroundImage?: string;
 }
 
 export function PageHeaderBanner({
-  eyebrow,
-  title,
-  italicWord,
-  description,
-  breadcrumbs,
-  backgroundImage = siteImages.hero.secondary,
+  headline,
+  accent,
+  subtext,
+  primaryCta,
+  secondaryCta,
+  stripText,
+  backgroundImage,
 }: PageHeaderBannerProps) {
   return (
     <PageHero
-      image={backgroundImage}
-      eyebrow={eyebrow}
-      title={title}
-      accent={italicWord}
-      description={description}
-      breadcrumbs={breadcrumbs}
+      backgroundImage={backgroundImage ?? siteImages.hero.secondary}
+      headline={headline}
+      accent={accent}
+      subtext={subtext}
+      primaryCta={primaryCta}
+      secondaryCta={secondaryCta}
+      stripText={stripText}
     />
   );
 }

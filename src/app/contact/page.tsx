@@ -28,15 +28,20 @@ export default function ContactPage() {
   return (
     <>
       <PageHero
-        image={siteImages.clinic.entry}
-        eyebrow="Visit or message us"
-        title="Connect with our"
-        accent="Abbottabad sanctuary."
-        description="Appointment coordination and service enquiries are handled directly by the clinic team."
-        breadcrumbs={[{ label: "Contact" }]}
+        backgroundImage={siteImages.clinic.entry}
+        headline="Connect with our"
+        accent="clinic."
+        subtext="Appointment coordination and service enquiries are handled directly by the clinic team."
+        primaryCta={{ label: "Message the clinic", message: whatsappMessages.appointment }}
+        secondaryCta={{
+          label: "View directions",
+          href: siteConfig.contact.googleMapsUrl,
+          external: true,
+        }}
+        stripText="Abbottabad · Appointments and service enquiries"
       />
 
-      <section className="v2-section">
+      <section id="page-content" className="v2-section v2-content-start">
         <div className="v2-shell-width grid gap-8 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-7">
             <Reveal>

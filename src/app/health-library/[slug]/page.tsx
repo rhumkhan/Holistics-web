@@ -54,17 +54,15 @@ export default async function HealthArticlePage({
   return (
     <>
       <PageHero
-        image={article.image}
-        eyebrow={article.category}
-        title={article.title}
-        description={article.excerpt}
-        breadcrumbs={[
-          { label: "Health Library", href: "/health-library" },
-          { label: article.title },
-        ]}
+        backgroundImage={article.image}
+        headline={article.title}
+        subtext={article.excerpt}
+        primaryCta={{ label: "Read the guide", href: "#page-content" }}
+        secondaryCta={{ label: "All articles", href: "/health-library" }}
+        stripText={`${article.category} · ${article.readTime}`}
       />
 
-      <article className="v2-section">
+      <article id="page-content" className="v2-section v2-content-start">
         <div className="v2-shell-width mx-auto max-w-5xl">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <Link

@@ -21,8 +21,15 @@ export function ServiceDetailTemplate({ service }: { service: ServiceItem }) {
   const equipment = equipmentData.filter((item) => service.equipmentSlugs.includes(item.slug));
   const related = servicesData.filter((item) => service.relatedSlugs.includes(item.slug));
   return <>
-    <PageHero image={service.image} eyebrow={service.category} title={service.name} accent="care." description={service.tagline} breadcrumbs={[{ label: "Services", href: "/services" }, { label: service.name }]} />
-    <section className="v2-section"><div className="v2-shell-width grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
+    <PageHero
+      backgroundImage={service.image}
+      headline={service.name}
+      subtext={service.tagline}
+      primaryCta={{ label: `Enquire about ${service.shortTitle}`, message: whatsappMessages.service(service.name) }}
+      secondaryCta={{ label: "All services", href: "/services" }}
+      stripText={`${service.category} · Availability confirmed by the clinic`}
+    />
+    <section id="page-content" className="v2-section v2-content-start"><div className="v2-shell-width grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
       <div className="lg:col-span-7"><Reveal><PolaroidFrame src={service.image} alt={service.imageAlt} caption={service.shortTitle} tilt={-1}/><div className="mt-5 flex items-center gap-2 border-b border-[var(--v2-forest-08)] pb-4 text-[10px] uppercase tracking-[.12em] text-[var(--v2-warm-grey)]"><Clock3 className="h-4 w-4 text-[var(--v2-antique-gold)]"/>Availability confirmed directly with the clinic</div></Reveal></div>
       <div className="lg:col-span-5"><Reveal><p className="v2-script">A considered approach</p><h2 className="v2-display mt-3 text-3xl leading-tight text-[var(--v2-forest-deep)] sm:text-4xl">{service.introduction}</h2><div className="mt-5 space-y-4 text-sm leading-7 text-[var(--v2-charcoal)]/75">{service.description.map((paragraph, index)=><p key={index}>{paragraph}</p>)}</div><div className="mt-7 border-y border-[var(--v2-forest-08)] py-5"><p className="v2-eyebrow">What shapes this care</p><ul className="mt-4 space-y-3">{service.approachHighlights.map((point)=><li key={point} className="flex gap-3 text-xs leading-relaxed"><Check className="mt-0.5 h-4 w-4 shrink-0 text-[var(--v2-emerald)]"/>{point}</li>)}</ul></div><div className="mt-5 flex gap-3 text-xs leading-6 text-[var(--v2-warm-grey)]"><Info className="mt-1 h-4 w-4 shrink-0 text-[var(--v2-antique-gold)]"/><p>{service.availabilityStatus}. Ask about scheduling, suitability and preparation before booking.</p></div><WhatsAppButton className="mt-6" message={whatsappMessages.service(service.name)} label={`Enquire: ${service.shortTitle}`}/></Reveal></div>
     </div></section>

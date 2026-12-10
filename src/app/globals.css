@@ -74,6 +74,7 @@ html {
   scroll-padding-top: 6.5rem;
   background-color: var(--hhc-ivory);
   color: var(--hhc-charcoal);
+  overflow-x: clip;
 }
 
 .ambient-background {
@@ -86,7 +87,6 @@ html {
   width: auto;
   overflow: visible;
   opacity: 0.045;
-  will-change: transform;
 }
 
 .botanical-ornament--right {
@@ -132,7 +132,6 @@ html {
 
   .botanical-ornament {
     animation: none;
-    will-change: auto;
   }
 }
 
@@ -140,7 +139,6 @@ body {
   background-color: var(--hhc-ivory);
   color: var(--hhc-charcoal);
   font-family: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
-  overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }

@@ -24,15 +24,16 @@ export default function DoctorsPage() {
   return (
     <>
       <PageHero
-        image={siteImages.clinic.interior}
-        eyebrow="Practitioners & stewardship"
-        title="Care begins with"
+        backgroundImage={siteImages.clinic.interior}
+        headline="Care begins with"
         accent="listening."
-        description="Meet the partners behind our whole-person approach. Verified details are shared only when confirmed by the clinic."
-        breadcrumbs={[{ label: "Our Doctors" }]}
+        subtext="Meet the partners behind our whole-person approach. Verified details are shared only when confirmed by the clinic."
+        primaryCta={{ label: "Meet our practitioners", href: "#page-content" }}
+        secondaryCta={{ label: "Contact the clinic", href: "/contact" }}
+        stripText="Credentials pending clinic confirmation"
       />
 
-      <section className="bg-[var(--v2-ivory)] py-6">
+      <section id="page-content" className="v2-content-start bg-[var(--v2-ivory)] py-6">
         <Reveal className="v2-shell-width flex items-start gap-3 text-xs leading-relaxed text-[var(--v2-text-body)] sm:items-center">
           <ShieldCheck aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-[var(--v2-emerald)] sm:mt-0" />
           <p>

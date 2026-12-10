@@ -122,7 +122,7 @@ export const equipmentData: EquipmentItem[] = [
     ],
     image: siteImages.equipment.facialRfProbe,
     imageAlt: "Aesthetic facial RF and cooling probes in a luxury skincare room",
-    featuredOnHome: true,
+    featuredOnHome: false,
   },
   {
     slug: "cooling-freeze-probe",
@@ -158,7 +158,7 @@ export const equipmentData: EquipmentItem[] = [
     ],
     image: siteImages.equipment.quantumAnalyzer,
     imageAlt: "Clean modern wellness consultation desk and observational analyzer unit",
-    featuredOnHome: true,
+    featuredOnHome: false,
   },
 ];
 

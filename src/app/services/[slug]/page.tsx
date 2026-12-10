@@ -61,15 +61,18 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
   return (
     <>
       <PageHero
-        image={service.image}
-        eyebrow={service.category}
-        title={service.name}
-        accent="care."
-        description={service.tagline}
-        breadcrumbs={[{ label: "Services", href: "/services" }, { label: service.name }]}
+        backgroundImage={service.image}
+        headline={service.name}
+        subtext={service.tagline}
+        primaryCta={{
+          label: `Enquire about ${service.shortTitle}`,
+          message: whatsappMessages.service(service.name),
+        }}
+        secondaryCta={{ label: "All services", href: "/services" }}
+        stripText={`${service.category} · Availability confirmed by the clinic`}
       />
 
-      <section className="v2-section">
+      <section id="page-content" className="v2-section v2-content-start">
         <div className="v2-shell-width">
           <Link
             href="/services"

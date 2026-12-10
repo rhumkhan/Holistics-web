@@ -10,6 +10,7 @@ import { Preloader } from "@/components/animations/Preloader";
 import { ScrollProgressBar } from "@/components/animations/ScrollProgressBar";
 import { BrandLogo, Navbar } from "@/v2/components/layout/Navbar";
 import { SiteShell } from "@/v2/components/layout/SiteShell";
+import { ScrollMotionProvider } from "@/v2/motion/ScrollMotionProvider";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -104,17 +105,19 @@ export default function RootLayout({
       lang="en"
       className={`${cormorant.variable} ${dmSans.variable} scroll-smooth antialiased`}
     >
-      <body className="relative isolate min-h-screen bg-transparent font-sans antialiased selection:bg-botanical selection:text-clean-white">
+      <body className="min-h-screen bg-transparent font-sans antialiased selection:bg-botanical selection:text-clean-white">
         <noscript>
           <style>{`.v2-motion-reveal,.v2-motion-stagger-item,.will-change-transform,.v2-page-transition,.v2-announcement{opacity:1!important;transform:none!important;clip-path:none!important}.v2-route-wipe{display:none!important}`}</style>
         </noscript>
-        <BrandLogo />
-        <MotionProvider>
-          <ScrollProgressBar />
-          <SiteShell>{children}</SiteShell>
+        <ScrollMotionProvider>
+          <BrandLogo />
           <Navbar />
-          <Preloader />
-        </MotionProvider>
+          <MotionProvider>
+            <ScrollProgressBar />
+            <SiteShell>{children}</SiteShell>
+            <Preloader />
+          </MotionProvider>
+        </ScrollMotionProvider>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}

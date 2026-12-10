@@ -23,15 +23,16 @@ export default function EquipmentPage() {
   return (
     <>
       <PageHero
-        image={equipmentData[0]?.image ?? siteImages.hero.secondary}
-        eyebrow="The treatment spaces"
-        title="Tools for a more"
+        backgroundImage={equipmentData[0]?.image ?? siteImages.hero.secondary}
+        headline="Tools for a more"
         accent="restful visit."
-        description="A closer look at the equipment referenced by our clinic. Ask us to confirm current availability before your visit."
-        breadcrumbs={[{ label: "Equipment & Facilities" }]}
+        subtext="A closer look at the equipment referenced by our clinic. Ask us to confirm current availability before your visit."
+        primaryCta={{ label: "Explore equipment", href: "#page-content" }}
+        secondaryCta={{ label: "Check availability", href: "/contact" }}
+        stripText="Availability confirmed directly with the clinic"
       />
 
-      <section className="bg-[var(--v2-ivory)] py-6">
+      <section id="page-content" className="v2-content-start bg-[var(--v2-ivory)] py-6">
         <Reveal className="v2-shell-width flex items-center gap-4">
           <span className="h-px w-9 shrink-0 bg-[var(--v2-antique-gold)]" />
           <p className="text-xs leading-relaxed text-[var(--v2-text-body)]">

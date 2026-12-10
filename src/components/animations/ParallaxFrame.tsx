@@ -1,11 +1,17 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useRef, type ReactNode } from "react";
+import { motion, useReducedMotion, useTransform } from "framer-motion";
 import { cn } from "@/lib/utils";
+import {
+  useElementScrollProgress,
+  type ScrollProgressRange,
+} from "@/v2/motion/ScrollMotionProvider";
 
-gsap.registerPlugin(ScrollTrigger);
+const parallaxRange: ScrollProgressRange = (elementTop, elementHeight, viewportHeight) => [
+  elementTop - viewportHeight,
+  elementTop + elementHeight,
+];
 
 interface ParallaxFrameProps {
   children: ReactNode;
@@ -19,41 +25,27 @@ export function ParallaxFrame({
   className,
 }: ParallaxFrameProps) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const innerRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const prefersReduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    if (prefersReduced || !containerRef.current || !innerRef.current) return;
-
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        innerRef.current,
-        { yPercent: -speed / 2, scale: 1.06 },
-        {
-          yPercent: speed / 2,
-          scale: 1.06,
-          ease: "none",
-          scrollTrigger: {
-            trigger: containerRef.current,
-            start: "top bottom",
-            end: "bottom top",
-            scrub: true,
-            invalidateOnRefresh: true,
-          },
-        }
-      );
-    }, containerRef);
-
-    return () => ctx.revert();
-  }, [speed]);
+  const reduce = useReducedMotion();
+  const progress = useElementScrollProgress(containerRef, parallaxRange);
+  const transform = useTransform(
+    progress,
+    [0, 1],
+    reduce
+      ? ["translate3d(0px, 0px, 0px) scale(1.06)", "translate3d(0px, 0px, 0px) scale(1.06)"]
+      : [
+          `translate3d(0px, ${-speed / 2}%, 0px) scale(1.06)`,
+          `translate3d(0px, ${speed / 2}%, 0px) scale(1.06)`,
+        ]
+  );
 
   return (
     <div ref={containerRef} className={cn("relative overflow-hidden", className)}>
-      <div ref={innerRef} className="h-full w-full will-change-transform">
+      <motion.div
+        className="v2-parallax-image-motion h-full w-full"
+        style={{ transform }}
+      >
         {children}
-      </div>
+      </motion.div>
     </div>
   );
 }

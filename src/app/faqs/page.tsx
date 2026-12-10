@@ -18,15 +18,16 @@ export default function FaqsPage() {
   return (
     <>
       <PageHero
-        image={siteImages.clinic.interior}
-        eyebrow="Frequently Asked Questions"
-        title="Answers with"
+        backgroundImage={siteImages.clinic.interior}
+        headline="Answers with"
         accent="clarity & honesty."
-        description="Explore common questions about Holistic Health Curative, WhatsApp appointment coordination, active services, and clinic facilities."
-        breadcrumbs={[{ label: "FAQs" }]}
+        subtext="Explore common questions about Holistic Health Curative, WhatsApp appointment coordination, active services, and clinic facilities."
+        primaryCta={{ label: "Browse answers", href: "#page-content" }}
+        secondaryCta={{ label: "Ask on WhatsApp", message: whatsappMessages.general }}
+        stripText="Appointments · Services · Clinic details"
       />
 
-      <section className="v2-section">
+      <section id="page-content" className="v2-section v2-content-start">
         <div className="v2-shell-width">
           <FaqsAccordionClient />
 

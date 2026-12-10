@@ -105,7 +105,7 @@ export function SiteImage({
           objectFitClass,
           objectPosClass,
           hoverZoom &&
-            "transition-transform duration-[var(--motion-slow)] ease-[var(--motion-ease)] group-hover:scale-105 will-change-transform",
+            "transition-transform duration-[var(--motion-slow)] ease-[var(--motion-ease)] group-hover:scale-105",
           imageClassName
         )}
       />

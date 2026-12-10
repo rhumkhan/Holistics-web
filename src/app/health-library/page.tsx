@@ -19,16 +19,17 @@ export default function HealthLibraryPage() {
   return (
     <>
       <PageHero
-        image={featuredHomeArticles[0]?.image ?? siteImages.hero.secondary}
-        eyebrow="Wellness Education"
-        title="The Holistic"
+        backgroundImage={featuredHomeArticles[0]?.image ?? siteImages.hero.secondary}
+        headline="The Holistic"
         accent="Health Library."
-        description="Accessible educational guides across digestive rhythm, pain and mobility awareness, restorative sleep, and mindful nutrition."
-        breadcrumbs={[{ label: "Health Library" }]}
+        subtext="Accessible educational guides across digestive rhythm, pain and mobility awareness, restorative sleep, and mindful nutrition."
+        primaryCta={{ label: "Browse guides", href: "#page-content" }}
+        secondaryCta={{ label: "Ask the clinic", href: "/contact" }}
+        stripText="Educational wellness information"
       />
 
       {/* Strict Educational Disclaimer */}
-      <section className="bg-[var(--v2-ivory)] py-6">
+      <section id="page-content" className="v2-content-start bg-[var(--v2-ivory)] py-6">
         <Reveal className="v2-shell-width flex items-start gap-3 text-xs leading-relaxed text-[var(--v2-text-body)] sm:items-center">
           <BookOpenCheck className="mt-0.5 h-4 w-4 shrink-0 text-[var(--v2-emerald)] sm:mt-0" />
           <p>

@@ -28,7 +28,7 @@ export function ClipImageReveal({
       whileInView="visible"
       viewport={viewportReveal}
       custom={{ delay }}
-      className={cn("overflow-hidden will-change-transform", className)}
+      className={cn("overflow-hidden", className)}
     >
       {children}
     </motion.div>

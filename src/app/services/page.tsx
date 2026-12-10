@@ -18,16 +18,17 @@ export default function ServicesPage() {
   return (
     <>
       <PageHero
-        image={siteImages.services.homeopathy}
-        eyebrow="Wellness Disciplines"
-        title="Thoughtful therapies,"
+        backgroundImage={siteImages.services.homeopathy}
+        headline="Thoughtful therapies,"
         accent="naturally integrated."
-        description="Explore our core pillars alongside complementary modalities mentioned in Holistic Health Curative reference materials."
-        breadcrumbs={[{ label: "Services" }]}
+        subtext="Explore our core pillars alongside complementary modalities mentioned in Holistic Health Curative reference materials."
+        primaryCta={{ label: "Explore services", href: "#page-content" }}
+        secondaryCta={{ label: "Ask the clinic", href: "/contact" }}
+        stripText="Core pillars · Complementary therapies"
       />
 
       {/* Active Availability Notice */}
-      <section className="bg-[var(--v2-ivory)] py-6">
+      <section id="page-content" className="v2-content-start bg-[var(--v2-ivory)] py-6">
         <Reveal className="v2-shell-width flex items-start gap-3 text-xs leading-relaxed text-[var(--v2-text-body)] sm:items-center">
           <Info className="mt-0.5 h-4 w-4 shrink-0 text-[var(--v2-emerald)] sm:mt-0" />
           <div>

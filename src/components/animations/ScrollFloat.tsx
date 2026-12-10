@@ -1,8 +1,17 @@
 "use client";
 
 import { useRef, type ReactNode } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { motion, useReducedMotion, useTransform } from "framer-motion";
 import { cn } from "@/lib/utils";
+import {
+  useElementScrollProgress,
+  type ScrollProgressRange,
+} from "@/v2/motion/ScrollMotionProvider";
+
+const scrollFloatRange: ScrollProgressRange = (elementTop, elementHeight, viewportHeight) => [
+  elementTop - viewportHeight,
+  elementTop + elementHeight,
+];
 
 interface ScrollFloatProps {
   children: ReactNode;
@@ -17,12 +26,8 @@ export function ScrollFloat({
 }: ScrollFloatProps) {
   const ref = useRef<HTMLDivElement>(null);
   const shouldReduceMotion = useReducedMotion();
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start end", "end start"],
-  });
-
-  const y = useTransform(scrollYProgress, [0, 1], [offset, -offset]);
+  const progress = useElementScrollProgress(ref, scrollFloatRange);
+  const y = useTransform(progress, [0, 1], [offset, -offset]);
 
   return (
     <div ref={ref} className={cn("relative", className)}>

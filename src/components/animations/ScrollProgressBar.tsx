@@ -1,10 +1,11 @@
 "use client";
 
-import { motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
+import { motion, useReducedMotion, useSpring } from "framer-motion";
+import { useScrollMotion } from "@/v2/motion/ScrollMotionProvider";
 
 export function ScrollProgressBar() {
   const shouldReduceMotion = useReducedMotion();
-  const { scrollYProgress } = useScroll();
+  const { scrollYProgress } = useScrollMotion();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 220,
     damping: 32,

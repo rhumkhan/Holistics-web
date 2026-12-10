@@ -89,16 +89,18 @@ export function Preloader() {
                 initial={{ opacity: 0, scale: 0.88 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: V2_DURATION.fast, ease: LUXURY_EASE }}
-                className="relative h-24 w-24 overflow-hidden rounded-full border border-gold/40 bg-forest-deep p-0.5 sm:h-28 sm:w-28"
+                className="relative h-24 w-24 overflow-hidden rounded-full border border-gold/40 bg-[var(--v2-ivory)] p-3 sm:h-28 sm:w-28"
               >
-                <Image
-                  src={siteImages.logo}
-                  alt={siteConfig.brandName}
-                  fill
-                  loading="eager"
-                  sizes="112px"
-                  className="rounded-full object-cover"
-                />
+                <div className="relative h-full w-full">
+                  <Image
+                    src={siteImages.logo}
+                    alt={siteConfig.brandName}
+                    fill
+                    loading="eager"
+                    sizes="112px"
+                    className="object-contain"
+                  />
+                </div>
               </motion.div>
             </div>
 

@@ -40,17 +40,18 @@ export default function AboutPage() {
   return (
     <>
       <PageHero
-        image={siteImages.clinic.entry}
-        eyebrow="About Holistic Health Curative"
-        title="Where natural care meets"
-        accent="serene stillness."
-        description="A sanctuary in Abbottabad integrating Homeopathy, Nutrition, Traditional Chinese Medicine, and restorative therapies around the whole individual."
-        breadcrumbs={[{ label: "About Us" }]}
+        backgroundImage={siteImages.clinic.entry}
+        headline="Care, rooted in"
+        accent="nature."
+        subtext="A professional wellness centre bringing natural healing principles and personal care together in Abbottabad."
+        primaryCta={{ label: "Explore our story", href: "#page-content" }}
+        secondaryCta={{ label: "Contact the clinic", href: "/contact" }}
+        stripText="Holistic Health Curative · Abbottabad"
       />
 
-      <section className="v2-section">
-        <div className="v2-shell-width grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
-          <div className="relative lg:col-span-7">
+      <section id="page-content" className="v2-section v2-content-start">
+        <div className="v2-shell-width grid items-start gap-10 lg:grid-cols-12 lg:gap-16">
+          <div className="v2-about-visual relative lg:col-span-7">
             <ClipImageReveal className="overflow-hidden rounded-t-[10rem] rounded-b-2xl sm:rounded-t-[15rem]">
               <SiteImage
                 src={siteImages.clinic.reception}
@@ -65,7 +66,7 @@ export default function AboutPage() {
               <p className="mt-1.5 text-[10px] leading-relaxed text-[var(--v2-warm-grey)]">{siteConfig.established.confirmationNote}</p>
             </Reveal>
           </div>
-          <Reveal delay={V2_STAGGER} className="lg:col-span-5">
+          <Reveal delay={V2_STAGGER} className="v2-about-copy lg:col-span-5">
             <SectionHeading
               eyebrow="A quieter kind of care"
               title="Stewarding holistic wellness in"

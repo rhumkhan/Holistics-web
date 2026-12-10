@@ -2,11 +2,9 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ChevronDown, Menu, X } from "lucide-react";
-import { siteImages } from "@/config/site-images";
 import { siteConfig } from "@/config/site-config";
 import { whatsappMessages } from "@/config/whatsapp";
 import { coreHomepageServices } from "@/data/services";
@@ -28,24 +26,12 @@ const navigationLinks = siteConfig.navigation.filter((item) => item.href !== "/f
 
 export function Navbar() {
   const pathname = usePathname();
-  const isHome = pathname === "/";
   const shouldReduceMotion = useReducedMotion();
-  const [scrolled, setScrolled] = useState(false);
   const [mobileOpenPath, setMobileOpenPath] = useState<string | null>(null);
   const [servicesOpenPath, setServicesOpenPath] = useState<string | null>(null);
 
-  const onHero = isHome && !scrolled;
   const mobileOpen = mobileOpenPath === pathname;
   const servicesOpen = servicesOpenPath === pathname;
-
-  useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 42);
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
@@ -62,54 +48,11 @@ export function Navbar() {
   return (
     <>
       <header
-        className={cn(
-          "fixed inset-x-0 top-0 z-40 px-3 pt-3 transition-all duration-[var(--motion-base)] ease-[var(--motion-ease)]",
-          onHero ? "py-3 text-ivory" : "py-2 text-forest"
-        )}
+        className="fixed inset-x-0 top-0 z-40 px-3 py-2 text-forest"
       >
         <div
-          className={cn(
-            "mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 transition-all duration-[var(--motion-base)] sm:px-7 lg:px-9",
-            onHero
-              ? "rounded-full border border-ivory/40 bg-forest/20 py-2 shadow-[0_20px_48px_-32px_var(--v2-forest-deep-55)] backdrop-blur-xl"
-              : "rounded-full border border-forest/10 bg-ivory/95 py-2 shadow-[0_16px_36px_-24px_var(--v2-forest-24)] backdrop-blur-xl"
-          )}
+          className="mx-auto flex max-w-7xl items-center justify-between gap-4 rounded-full border border-forest/10 bg-ivory/95 px-4 py-2 shadow-[0_16px_36px_-24px_var(--v2-forest-24)] backdrop-blur-xl sm:px-7 lg:px-9"
         >
-          {/* Brand Logo */}
-          <Link
-            href="/"
-            className="group flex items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
-          >
-            <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full border border-gold/45 bg-forest shadow-sm transition-transform duration-[var(--motion-fast)] group-hover:scale-[1.03] sm:h-12 sm:w-12">
-              <Image
-                src={siteImages.logo}
-                alt={`${siteConfig.brandName} logo`}
-                fill
-                loading="eager"
-                sizes="48px"
-                className="rounded-full object-cover"
-              />
-            </div>
-            <div className="leading-tight">
-              <span
-                className={cn(
-                  "block font-editorial text-lg font-semibold tracking-wide transition-colors duration-[var(--motion-fast)] sm:text-xl",
-                  onHero ? "text-ivory" : "text-forest-deep"
-                )}
-              >
-                Holistic Health Curative
-              </span>
-              <span
-                className={cn(
-                  "hidden text-[10px] uppercase tracking-[0.22em] transition-colors duration-[var(--motion-fast)] sm:block",
-                  onHero ? "text-ivory/70" : "text-warm-grey"
-                )}
-              >
-                Abbottabad • Natural Wellness
-              </span>
-            </div>
-          </Link>
-
           {/* Desktop Navigation */}
           <nav
             aria-label="Primary Navigation"
@@ -132,9 +75,7 @@ export function Navbar() {
                         onClick={() => setServicesOpenPath(null)}
                         className={cn(
                           "relative flex items-center gap-1 px-3 py-2 text-[13px] font-medium tracking-[0.04em] transition-colors duration-[var(--motion-fast)]",
-                          active
-                            ? onHero ? "text-ivory" : "text-forest-deep"
-                            : onHero ? "text-ivory/85 hover:text-ivory" : "text-charcoal/85 hover:text-botanical"
+                          active ? "text-forest-deep" : "text-charcoal/85 hover:text-botanical"
                         )}
                       >
                         <span>{item.label === "Our Doctors" ? "Doctors" : item.label}</span>
@@ -223,9 +164,7 @@ export function Navbar() {
                   href={item.href}
                   className={cn(
                     "relative px-2.5 py-2 text-xs font-medium tracking-[0.02em] transition-colors duration-[var(--motion-fast)] 2xl:px-3 2xl:text-[13px]",
-                    active
-                      ? onHero ? "text-ivory" : "text-forest-deep"
-                      : onHero ? "text-ivory/85 hover:text-ivory" : "text-charcoal/85 hover:text-botanical"
+                    active ? "text-forest-deep" : "text-charcoal/85 hover:text-botanical"
                   )}
                 >
                   <span>{item.label}</span>
@@ -279,25 +218,7 @@ export function Navbar() {
             transition={{ duration: shouldReduceMotion ? 0 : V2_DURATION.fast }}
             className="fixed inset-0 z-50 flex flex-col bg-forest-deep text-ivory xl:hidden"
           >
-            <div className="flex items-center justify-between border-b border-gold/20 px-6 py-4">
-              <Link
-                href="/"
-                onClick={() => setMobileOpenPath(null)}
-                className="flex items-center gap-3"
-              >
-                <div className="relative h-10 w-10 overflow-hidden rounded-full border border-gold/45">
-                  <Image
-                    src={siteImages.logo}
-                    alt={siteConfig.brandName}
-                    fill
-                    sizes="40px"
-                    className="rounded-full object-cover"
-                  />
-                </div>
-                <span className="font-editorial text-lg font-semibold text-ivory">
-                  {siteConfig.brandName}
-                </span>
-              </Link>
+            <div className="flex justify-end border-b border-gold/20 px-6 py-4">
               <button
                 type="button"
                 onClick={() => setMobileOpenPath(null)}

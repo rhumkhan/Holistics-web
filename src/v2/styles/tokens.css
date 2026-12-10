@@ -1,6 +1,6 @@
 :root {
   --announcement-h: 2.4rem;
-  --header-top: calc(var(--announcement-h) + .8rem);
+  --header-top: 3.2rem;
   --page-gutter: max(clamp(1.15rem, 4vw, 4rem), calc((100vw - 90rem) / 2 + clamp(1.15rem, 4vw, 4rem)));
   --v2-forest-deep: #0F2A14;
   --v2-forest: #173704;
@@ -10,14 +10,14 @@
   --v2-cream: #FFFDF7;
   --v2-antique-gold: #B8964E;
   --v2-champagne: #E6D3A3;
-  --v2-sand-light: #F1E9DD;
-  --v2-sand-dark: #665A4A;
-  --v2-clay-light: #E1C5B6;
-  --v2-clay-dark: #6B3B30;
-  --v2-sage-light: #E4E9DD;
-  --v2-sage-dark: #44513E;
-  --v2-stone-light: #E7E1D8;
-  --v2-stone-dark: #4A453D;
+  --v2-sand-light: var(--v2-ivory);
+  --v2-sand-dark: var(--v2-forest-deep);
+  --v2-clay-light: var(--v2-ivory);
+  --v2-clay-dark: var(--v2-forest-deep);
+  --v2-sage-light: var(--v2-ivory);
+  --v2-sage-dark: var(--v2-forest-deep);
+  --v2-stone-light: var(--v2-ivory);
+  --v2-stone-dark: var(--v2-forest-deep);
   --v2-charcoal: var(--v2-forest-deep);
   --v2-warm-grey: var(--v2-stone-dark);
   --v2-white: var(--v2-cream);
